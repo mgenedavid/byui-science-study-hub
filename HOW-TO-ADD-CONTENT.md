@@ -26,7 +26,13 @@ No build tools or backend required—everything lives in simple folders and JS d
      ready: true,
    }
    ```
-Students immediately get both inline **Preview** and direct **Download**.
+Students immediately get both inline **View** and direct **Download**.
+
+### Large PDFs (over 10 MB)?
+Three easy options:
+1. **Google Drive link:** Upload to Google Drive → *Share → Anyone with the link (Viewer)* → add `externalUrl: 'https://drive.google.com/file/d/YOUR_ID/view', ready: true` instead of `file`.
+2. **Compress first:** Use Preview on Mac (*Export → Quartz Filter → Reduce File Size*) or iLovePDF/Adobe Compress to shrink GoodNotes/Notability PDFs under 10 MB.
+3. **Upload directly on GitHub.com:** The GitHub web UI accepts up to **25 MB** per file (git CLI up to 100 MB) right inside `assets/notes/<course>/`.
 
 ---
 

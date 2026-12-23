@@ -1,79 +1,64 @@
 /* ==========================================================================
-   BYUI Science Study Hub — Design Tokens
-   Editorial academic system harmonized with BYUI Pre-Med Guide.
-   All text/background pairings meet WCAG 2.1 AA contrast ratios.
+   BYUI Science Study Hub — Minimal Academic Design Tokens
+   Warm paper canvas, crisp charcoal ink, Newsreader + Figtree + IBM Plex Mono.
    ========================================================================== */
 
 :root {
-  /* Brand palette (matches BYUI Pre-Med Guide) */
-  --blue-900: #1a4777;
-  --blue-800: #215994;
-  --blue-700: #2b6cb0;
-  --blue-600: #337ab7;
-  --blue-500: #4589c4;
-  --blue-200: #c3dbf0;
-  --blue-100: #e3effa;
-  --blue-50:  #f0f6fc;
+  /* Warm paper & ink neutrals */
+  --bg:           #f7f6f2;
+  --surface:      #ffffff;
+  --surface-alt:  #f1efe9;
+  --ink:          #17181c;
+  --ink-soft:     #454952;
+  --muted:        #656973;
+  --subtle:       #7c808a;
+  --line:         #e3e0d8;
+  --line-strong:  #cfc9bd;
 
-  /* Neutral academic slate */
-  --navy-950: #0a1526;
-  --navy-900: #0e1e36;
-  --navy-800: #172b4a;
-  --ink:      #122033;
-  --ink-soft: #364559;
-  --muted:    #58677b;
-  --subtle:   #6d7c90;
-  --line:     #d8e1eb;
-  --line-soft:#e8eef4;
-  --bg:       #f4f7fa;
-  --surface:  #ffffff;
-  --surface-alt: #f8fafc;
+  /* Restrained subject accents (used subtly — dots, active tab, buttons) */
+  --bio-accent:     #1b6347;
+  --bio-soft:       #e9f3ee;
+  --bio-line:       #c0dccd;
 
-  /* Course spine accents (high-contrast textbook-inspired tones) */
-  --bio-accent:   #0f6b4b;
-  --bio-soft:     #e6f4ee;
-  --bio-line:     #b7e1d0;
+  --genchem-accent: #1f4e8c;
+  --genchem-soft:   #ebf1f9;
+  --genchem-line:   #c4d5ec;
 
-  --genchem-accent: #1d5d9b;
-  --genchem-soft:   #e8f1fb;
-  --genchem-line:   #bed6f1;
+  --ochem-accent:   #9a4618;
+  --ochem-soft:     #faefe8;
+  --ochem-line:     #ebd0bf;
 
-  --ochem-accent: #9a4a0c;
-  --ochem-soft:   #fdf1e4;
-  --ochem-line:   #f1cca4;
-
-  --anat-accent:  #8e2937;
-  --anat-soft:    #faeaec;
-  --anat-line:    #eac1c6;
+  --anat-accent:    #872c38;
+  --anat-soft:      #f8eced;
+  --anat-line:      #e5c6ca;
 
   /* Semantic feedback */
-  --green-700: #08784e;
-  --green-100: #e4f6ee;
-  --green-200: #a8dfc7;
+  --green-700: #1b6347;
+  --green-100: #e9f3ee;
+  --green-200: #b8dbc8;
 
-  --amber-800: #8f4f00;
-  --amber-100: #fef4e2;
-  --amber-200: #f3d299;
+  --amber-800: #8a4d0e;
+  --amber-100: #fbf2e4;
+  --amber-200: #edd4ad;
 
-  --red-700:   #b4232c;
-  --red-100:   #fdecee;
-  --red-200:   #f5c2c7;
+  --red-700:   #9f242f;
+  --red-100:   #fbedee;
+  --red-200:   #ecc4c7;
 
-  /* Typography */
-  --font-serif: 'Libre Baskerville', Georgia, Cambria, 'Times New Roman', serif;
-  --font-sans:  'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
-  --font-mono:  ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, monospace;
+  /* Distinctive editorial pairing (Newsreader + Figtree + IBM Plex Mono) */
+  --font-serif: 'Newsreader', Georgia, 'Times New Roman', serif;
+  --font-sans:  'Figtree', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  --font-mono:  'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
   /* Type scale */
   --text-xs:   0.75rem;
   --text-sm:   0.875rem;
-  --text-base: 1rem;
+  --text-base: 0.985rem;
   --text-md:   1.0625rem;
-  --text-lg:   1.1875rem;
-  --text-xl:   1.425rem;
-  --text-2xl:  clamp(1.6rem, 2.5vw, 2.2rem);
-  --text-3xl:  clamp(1.95rem, 3.3vw, 2.75rem);
-  --text-hero: clamp(2.25rem, 4.6vw, 3.65rem);
+  --text-lg:   1.2rem;
+  --text-xl:   1.4rem;
+  --text-2xl:  clamp(1.65rem, 2.5vw, 2.15rem);
+  --text-3xl:  clamp(2rem, 3.6vw, 2.85rem);
 
   /* Spacing */
   --sp-1: 4px;
@@ -83,9 +68,8 @@
   --sp-5: 20px;
   --sp-6: 24px;
   --sp-7: 32px;
-  --sp-8: 44px;
-  --sp-9: 60px;
-  --sp-10: 84px;
+  --sp-8: 48px;
+  --sp-9: 68px;
 
   /* Radii */
   --r-sm:   8px;
@@ -94,16 +78,16 @@
   --r-xl:   20px;
   --r-pill: 999px;
 
-  /* Elevation */
-  --shadow-xs: 0 1px 2px rgba(10, 21, 38, 0.05);
-  --shadow-sm: 0 4px 14px rgba(10, 21, 38, 0.06);
-  --shadow-md: 0 10px 28px rgba(10, 21, 38, 0.09);
-  --shadow-lg: 0 18px 44px rgba(10, 21, 38, 0.13);
+  /* Subtle elevation */
+  --shadow-xs: 0 1px 2px rgba(23, 24, 28, 0.04);
+  --shadow-sm: 0 4px 16px rgba(23, 24, 28, 0.05);
+  --shadow-md: 0 12px 30px rgba(23, 24, 28, 0.08);
+  --shadow-lg: 0 22px 52px rgba(23, 24, 28, 0.14);
 
   /* Layout */
-  --nav-h: 68px;
-  --max-w: 1240px;
-  --max-w-narrow: 880px;
+  --nav-h: 64px;
+  --max-w: 1000px;
+  --max-w-narrow: 800px;
 
   /* Motion */
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
