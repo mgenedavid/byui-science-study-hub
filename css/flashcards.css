@@ -55,12 +55,39 @@
 }
 
 .fc-stage {
+  position: relative;
   perspective: 1400px;
-  margin-bottom: var(--sp-5);
+  margin-bottom: var(--sp-6);
+  padding-bottom: 12px;
+}
+
+.fc-stage::before,
+.fc-stage::after {
+  content: '';
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 5px;
+  height: 36px;
+  border-radius: 0 0 var(--r-xl) var(--r-xl);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: 0 6px 16px -8px rgba(23, 24, 28, 0.14);
+  z-index: 0;
+  pointer-events: none;
+}
+
+.fc-stage::after {
+  left: 28px;
+  right: 28px;
+  bottom: 0;
+  background: #f5f2eb;
+  z-index: -1;
 }
 
 .fc-card {
   position: relative;
+  z-index: 1;
   width: 100%;
   min-height: 340px;
   transform-style: preserve-3d;

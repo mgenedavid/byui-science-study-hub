@@ -33,35 +33,69 @@ function getCourseMeta(course) {
   return readyCount ? `${readyCount} PDFs live` : `${course.notes.length} PDFs`;
 }
 
+function renderStudyCard(c, idx) {
+  const num = String(idx + 1).padStart(2, '0');
+  const art = c.image || `assets/cards/${c.id}.jpg`;
+  return `
+    <a href="#${c.id}" class="study-card" data-accent="${c.accent}">
+      <span class="card-art" style="background-image:url('${art}')" aria-hidden="true"></span>
+      <span class="card-scrim" aria-hidden="true"></span>
+      <div class="card-top">
+        <span class="card-badge">
+          <span class="subject-dot" aria-hidden="true"></span>
+          ${c.code}
+        </span>
+        <span class="card-index">${num}</span>
+      </div>
+      <div class="card-body">
+        <div class="card-title">${c.title}</div>
+        <div class="card-sub">${c.summary}</div>
+      </div>
+      <div class="card-foot">
+        <span class="card-meta">${getCourseMeta(c)}</span>
+        <span class="card-arrow" aria-hidden="true">&rarr;</span>
+      </div>
+    </a>
+  `;
+}
+
 function renderHome() {
   document.title = 'Science Study Hub';
   headerRightEl.innerHTML = '';
+
+  const totalQuestions = CHEM106_QUESTIONS.length + BIO180_QUESTIONS.length;
+  const totalLivePdfs = COURSES.reduce(
+    (sum, c) => sum + c.notes.filter((n) => n.ready).length,
+    0
+  );
+
+  const topCourses = COURSES.slice(0, 2);
+  const bottomCourses = COURSES.slice(2);
 
   appEl.innerHTML = `
     <div class="view-enter home-wrap">
       <div class="container">
         <section class="home-intro">
-          <h1>Study tools for your classes.</h1>
-          <p>Pick a course below for free notes, flashcards, and practice questions.</p>
+          <h1>Study tools for your <em>classes.</em></h1>
+          <p>Pick a course for free notes, flashcards, and practice questions.</p>
+          <div class="home-stats" aria-label="Library totals">
+            <span>${COURSES.length} classes</span>
+            <span class="sep">&middot;</span>
+            <span>${CHEM352_CARDS.length} flashcards</span>
+            <span class="sep">&middot;</span>
+            <span>${totalQuestions} questions</span>
+            <span class="sep">&middot;</span>
+            <span>${totalLivePdfs} PDFs live</span>
+          </div>
         </section>
 
-        <nav class="course-directory" aria-label="Courses">
-          ${COURSES.map(
-            (c) => `
-            <a href="#${c.id}" class="dir-row" data-accent="${c.accent}">
-              <span class="dir-code">
-                <span class="subject-dot" aria-hidden="true"></span>
-                ${c.code}
-              </span>
-              <span class="dir-main">
-                <div class="dir-title">${c.title}</div>
-                <div class="dir-sub">${c.summary}</div>
-              </span>
-              <span class="dir-meta">${getCourseMeta(c)}</span>
-              <span class="dir-arrow" aria-hidden="true">&rarr;</span>
-            </a>
-          `
-          ).join('')}
+        <nav aria-label="Courses">
+          <div class="course-grid-top">
+            ${topCourses.map((c, i) => renderStudyCard(c, i)).join('')}
+          </div>
+          <div class="course-grid-bottom">
+            ${bottomCourses.map((c, i) => renderStudyCard(c, i + 2)).join('')}
+          </div>
         </nav>
       </div>
     </div>

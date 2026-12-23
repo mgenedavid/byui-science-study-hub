@@ -1,5 +1,6 @@
 /* ==========================================================================
    Course Catalog & PDF Notes Manifest
+   Each course can include a monochrome hover artwork path (`image`).
    Each note supports either:
    - Local PDF in repo: `file: 'assets/notes/<course>/file.pdf', ready: true`
    - Large PDF (>10MB) on Google Drive: `externalUrl: 'https://drive.google.com/...', ready: true`
@@ -13,6 +14,8 @@ export const COURSES = [
     summary: 'Ready-made reaction flashcards and PDF notes.',
     description: 'Flip through high-yield reagents and reactions without making your own deck.',
     accent: 'ochem',
+    tier: 'top',
+    image: 'assets/cards/chem-352.jpg',
     defaultTab: 'flashcards',
     tabs: [
       { id: 'flashcards', label: 'Flashcards' },
