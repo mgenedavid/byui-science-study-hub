@@ -429,9 +429,10 @@ main {
 }
 
 .modal-dialog {
-  width: 100%;
-  max-width: 960px;
-  max-height: 92vh;
+  width: min(1140px, 100%);
+  height: 92vh;
+  height: 92dvh;
+  max-height: 92dvh;
   background: var(--surface);
   border-radius: var(--r-lg);
   box-shadow: var(--shadow-lg);
@@ -442,11 +443,12 @@ main {
 }
 
 .modal-header {
+  flex-shrink: 0;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: var(--sp-4);
-  padding: 14px var(--sp-5);
+  padding: 12px var(--sp-5);
   border-bottom: 1px solid var(--line);
 }
 
@@ -471,19 +473,20 @@ main {
 }
 
 .modal-body {
-  flex: 1;
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
   background: var(--surface-alt);
   overflow: hidden;
-  min-height: 0;
-  height: 76vh;
   display: flex;
   flex-direction: column;
 }
 
 .pdf-frame {
+  display: block;
   width: 100%;
   height: 100%;
-  flex: 1;
+  flex: 1 1 auto;
   min-height: 0;
   border: 0;
   background: #fff;
