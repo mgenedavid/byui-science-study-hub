@@ -1,209 +1,270 @@
 /* ==========================================================================
-   BIO 180 (Introduction to Biology I) — Original TA-Style Practice Bank
-   Application & reasoning questions written originally to mirror exam
-   style and common misconceptions (never actual past/current exam items).
+   BIO 180 (Introduction to Biology I) — Original Practice Bank
+   Mapped to the 5 course units:
+   1. Inorganic Chemistry
+   2. Organic Chemistry & Biomolecules
+   3. Cell Structure
+   4. Cellular Metabolism
+   5. Cell Processes
+   All questions are 100% original concept/application practice items.
    ========================================================================== */
 
 export const BIO180_TOPICS = [
-  'Macromolecules & Membranes',
-  'Cellular Energetics',
-  'Cell Division & Genetics',
-  'Molecular Biology',
+  'Inorganic Chemistry',
+  'Organic Chemistry & Biomolecules',
+  'Cell Structure',
+  'Cellular Metabolism',
+  'Cell Processes',
 ];
 
 export const BIO180_QUESTIONS = [
-  // --- Macromolecules & Membranes ---
+  // --- Unit 1: Inorganic Chemistry ---
   {
-    id: 'b180-1',
-    topic: 'Macromolecules & Membranes',
+    id: 'b180-u1-1',
+    topic: 'Inorganic Chemistry',
+    difficulty: 'Core',
+    question:
+      'Which statement correctly distinguishes the bonds holding a single water molecule together from the attractions between neighboring water molecules?',
+    options: [
+      'Hydrogen bonds hold H and O together inside one molecule; ionic bonds link separate molecules.',
+      'Polar covalent bonds hold H and O together inside one molecule; hydrogen bonds attract separate molecules.',
+      'Nonpolar covalent bonds hold H and O together; van der Waals forces produce water’s high specific heat.',
+      'Ionic bonds hold H and O together inside one molecule; covalent bonds form between neighboring molecules.',
+    ],
+    answer: 1,
+    explanation:
+      'Because oxygen is more electronegative than hydrogen, electrons are shared unequally inside H₂O (<strong>polar covalent bonds</strong>). The resulting partial charges (δ− on O, δ+ on H) allow <strong>hydrogen bonds</strong> to form <em>between</em> separate water molecules.',
+  },
+  {
+    id: 'b180-u1-2',
+    topic: 'Inorganic Chemistry',
     difficulty: 'Application',
     question:
-      'A researcher disrupts only the hydrogen bonds in the backbone of a folded polypeptide while leaving all R-group interactions and covalent bonds intact. Which levels of protein structure are directly affected?',
+      'A solution’s pH shifts from 7.0 down to 4.0 after adding acid. How did the hydrogen ion concentration [H⁺] change?',
+    options: [
+      'It decreased by a factor of 3.',
+      'It increased by a factor of 3.',
+      'It increased by a factor of 1,000.',
+      'It decreased by a factor of 1,000.',
+    ],
+    answer: 2,
+    explanation:
+      'pH is logarithmic (<code>pH = −log[H⁺]</code>). A drop of 3 pH units means [H⁺] rose by <code>10³ = 1,000×</code>.',
+  },
+  {
+    id: 'b180-u1-3',
+    topic: 'Inorganic Chemistry',
+    difficulty: 'Application',
+    question:
+      'A biological buffer consists of a weak acid (HA) and its conjugate base (A⁻). What happens when a small amount of strong acid (H⁺) is added to the buffer?',
+    options: [
+      'HA donates extra H⁺ ions, causing pH to drop sharply.',
+      'A⁻ binds the added H⁺ to form HA, minimizing the pH drop.',
+      'The buffer evaporates water so concentration stays constant.',
+      'Both HA and A⁻ are completely destroyed.',
+    ],
+    answer: 1,
+    explanation:
+      'A buffer resists pH swings by soaking up added H⁺ with its conjugate base (<code>A⁻ + H⁺ → HA</code>) and neutralizing added OH⁻ with its weak acid (<code>HA + OH⁻ → A⁻ + H₂O</code>).',
+  },
+
+  // --- Unit 2: Organic Chemistry & Biomolecules ---
+  {
+    id: 'b180-u2-1',
+    topic: 'Organic Chemistry & Biomolecules',
+    difficulty: 'Core',
+    question:
+      'Joining five glucose monomers together into a single unbranched starch fragment requires how many dehydration reactions, and what small molecule is released each time?',
+    options: [
+      '5 reactions; O₂ released',
+      '4 reactions; H₂O released',
+      '5 reactions; H₂O released',
+      '4 reactions; CO₂ released',
+    ],
+    answer: 1,
+    explanation:
+      'Linking <em>n</em> monomers creates <code>n − 1</code> covalent bonds. Joining 5 glucose molecules needs <strong>4 dehydration (condensation) reactions</strong>, each removing one <strong>H₂O</strong> molecule.',
+  },
+  {
+    id: 'b180-u2-2',
+    topic: 'Organic Chemistry & Biomolecules',
+    difficulty: 'Core',
+    question:
+      'Which functional group makes a molecule act as an acid in water by donating a proton (H⁺), giving it a negative charge at cellular pH?',
+    options: [
+      'Amino group (–NH₂)',
+      'Hydroxyl group (–OH)',
+      'Carboxyl group (–COOH)',
+      'Methyl group (–CH₃)',
+    ],
+    answer: 2,
+    explanation:
+      'A <strong>carboxyl group (–COOH)</strong> donates H⁺ to become –COO⁻ at physiological pH. Amino groups act as bases (accepting H⁺ to become –NH₃⁺), and methyl groups are nonpolar.',
+  },
+  {
+    id: 'b180-u2-3',
+    topic: 'Organic Chemistry & Biomolecules',
+    difficulty: 'Application',
+    question:
+      'A researcher disrupts only the hydrogen bonds in the polypeptide backbone of a folded protein while leaving covalent bonds intact. Which structural levels are directly affected?',
     options: [
       'Primary structure only',
       'Secondary structure (and consequently tertiary folding)',
       'Peptide bonds only',
-      'Disulfide bridges in tertiary structure only',
+      'Disulfide bridges only',
     ],
     answer: 1,
     explanation:
-      'Alpha helices and beta sheets (<strong>secondary structure</strong>) are stabilized specifically by <em>backbone</em> hydrogen bonds. Losing them also disrupts overall 3D tertiary folding, while covalent peptide bonds (primary) and disulfide bridges remain intact.',
+      'Alpha helices and beta sheets (<strong>secondary structure</strong>) are stabilized specifically by <em>backbone</em> hydrogen bonds. Unfolding them also alters overall 3D tertiary shape, while covalent peptide bonds (primary) remain intact.',
+  },
+
+  // --- Unit 3: Cell Structure ---
+  {
+    id: 'b180-u3-1',
+    topic: 'Cell Structure',
+    difficulty: 'Application',
+    question:
+      'A bacterium adapting to a freezing 5 °C environment needs to prevent its plasma membrane from solidifying. Which phospholipid change BEST maintains membrane fluidity?',
+    options: [
+      'Longer saturated fatty acid tails',
+      'Shorter fatty acid tails with more cis-unsaturated double bonds',
+      'Converting cis double bonds into trans double bonds',
+      'Replacing all phospholipids with solid saturated fats',
+    ],
+    answer: 1,
+    explanation:
+      '<strong>Cis double bonds</strong> create kinks that stop tails from packing tightly, and <strong>shorter tails</strong> weaken van der Waals attractions—both keep membranes fluid in cold conditions.',
   },
   {
-    id: 'b180-2',
-    topic: 'Macromolecules & Membranes',
+    id: 'b180-u3-2',
+    topic: 'Cell Structure',
+    difficulty: 'Core',
+    question:
+      'Which feature correctly distinguishes a typical prokaryote from both a eukaryote and a virus?',
+    options: [
+      'Prokaryotes contain a membrane-bound nucleus, unlike eukaryotes or viruses.',
+      'Prokaryotes lack ribosomes completely, just like viruses.',
+      'Prokaryotes have ribosomes and a plasma membrane, but lack a membrane-bound nucleus.',
+      'Viruses perform cellular respiration independently using their own mitochondria.',
+    ],
+    answer: 2,
+    explanation:
+      'Prokaryotes are living cells with a plasma membrane, DNA, and ribosomes—just no nucleus or membrane-bound organelles. Viruses are non-cellular and rely on host ribosomes to replicate.',
+  },
+  {
+    id: 'b180-u3-3',
+    topic: 'Cell Structure',
+    difficulty: 'Application',
+    question:
+      'Which sequence accurately traces the pathway of a protein destined to be secreted OUTSIDE an animal cell?',
+    options: [
+      'Smooth ER → lysosome → mitochondrion → plasma membrane',
+      'Rough ER → transport vesicle → Golgi apparatus → secretory vesicle → plasma membrane',
+      'Golgi apparatus → rough ER → peroxisome → plasma membrane',
+      'Cytosol → nucleus → nucleolus → plasma membrane',
+    ],
+    answer: 1,
+    explanation:
+      'Secreted proteins are synthesized into the <strong>rough ER</strong>, bud off in a transport vesicle to the <strong>Golgi</strong> for modification/sorting, and exit via a secretory vesicle fusing with the plasma membrane (exocytosis).',
+  },
+
+  // --- Unit 4: Cellular Metabolism ---
+  {
+    id: 'b180-u4-1',
+    topic: 'Cellular Metabolism',
+    difficulty: 'Application',
+    question:
+      'An enzyme-catalyzed reaction is inhibited by a molecule that closely resembles the substrate and binds reversibly to the active site. How does this competitive inhibitor affect Vmax and apparent Km?',
+    options: [
+      'Vmax decreases; Km stays the same',
+      'Vmax stays the same; apparent Km increases',
+      'Both Vmax and Km decrease',
+      'Both Vmax and Km stay unchanged',
+    ],
+    answer: 1,
+    explanation:
+      'Because a <strong>competitive inhibitor</strong> competes at the active site, high substrate concentration can outcompete it—so <strong>Vmax is unchanged</strong>, but you need more substrate to reach half-Vmax (<strong>apparent Km increases</strong>).',
+  },
+  {
+    id: 'b180-u4-2',
+    topic: 'Cellular Metabolism',
+    difficulty: 'Application',
+    question:
+      'A chemical uncoupler makes the inner mitochondrial membrane leaky to H⁺ ions so they bypass ATP synthase. What happens immediately to O₂ consumption and ATP production?',
+    options: [
+      'O₂ consumption stops; ATP production increases.',
+      'O₂ consumption decreases; ATP production stays normal.',
+      'O₂ consumption continues (or increases); ATP production drops sharply and heat increases.',
+      'Both glycolysis and the citric acid cycle stop instantly.',
+    ],
+    answer: 2,
+    explanation:
+      'Collapsing the H⁺ gradient stalls ATP synthase while allowing the ETC to keep pumping and consuming <strong>O₂</strong>—releasing the stored energy as <strong>heat</strong> instead of ATP.',
+  },
+  {
+    id: 'b180-u4-3',
+    topic: 'Cellular Metabolism',
+    difficulty: 'Application',
+    question:
+      'If a photosynthesizing leaf is suddenly placed in total darkness while CO₂ remains abundant, why does the Calvin cycle stall shortly afterward?',
+    options: [
+      'Rubisco permanently denatures without light.',
+      'It depletes its supply of ATP and NADPH generated by the light-dependent reactions.',
+      'CO₂ cannot diffuse in the dark.',
+      'Oxygen is immediately consumed by chlorophyll.',
+    ],
+    answer: 1,
+    explanation:
+      'Although the Calvin cycle does not absorb photons directly, it relies on <strong>ATP and NADPH</strong> from the light reactions. Once those pools run out, carbon fixation stops.',
+  },
+
+  // --- Unit 5: Cell Processes ---
+  {
+    id: 'b180-u5-1',
+    topic: 'Cell Processes',
     difficulty: 'Data / Lab',
     question:
-      'An animal cell with an internal solute concentration of 0.30 M is placed into a beaker containing 0.15 M NaCl (which dissociates into Na⁺ and Cl⁻). Assuming the membrane is impermeable to Na⁺ and Cl⁻, what happens to the cell?',
+      'An animal cell with an internal total solute concentration of 0.30 M is placed into 0.15 M NaCl (which dissociates into Na⁺ and Cl⁻). Assuming ions cannot cross the membrane, what happens?',
     options: [
       'Water rushes in and the cell swells/lyses.',
       'Water rushes out and the cell shrinks.',
       'No net water movement occurs because 0.15 M NaCl ≈ 0.30 M total particles (isotonic).',
-      'Active transport immediately pumps water out of the cell.',
+      'Active transport pumps water directly out of the cell.',
     ],
     answer: 2,
     explanation:
-      'Classic BIO 180 exam trap! Dissociation matters for osmosis: <code>0.15 M NaCl → 0.15 M Na⁺ + 0.15 M Cl⁻ = 0.30 M total particles</code>. Because total particle concentration matches inside and outside, it is <strong>isotonic</strong> with no net water movement.',
+      'Watch dissociation on osmosis questions: <code>0.15 M NaCl → 0.15 M Na⁺ + 0.15 M Cl⁻ = 0.30 M total particles</code>. Equal particle concentration means the solution is <strong>isotonic</strong>.',
   },
   {
-    id: 'b180-3',
-    topic: 'Macromolecules & Membranes',
-    difficulty: 'Application',
-    question:
-      'A mutant bacterium living at 5 °C needs to keep its plasma membrane fluid. Which fatty acid adjustment would BEST prevent the membrane from solidifying?',
-    options: [
-      'Longer saturated fatty acid tails',
-      'Shorter tails with more cis-unsaturated double bonds',
-      'Converting all double bonds from cis to trans',
-      'Removing phospholipids completely',
-    ],
-    answer: 1,
-    explanation:
-      '<strong>Cis double bonds</strong> introduce kinks that prevent tight packing, and <strong>shorter chains</strong> weaken van der Waals interactions—both keep membranes fluid in cold temperatures.',
-  },
-
-  // --- Cellular Energetics ---
-  {
-    id: 'b180-4',
-    topic: 'Cellular Energetics',
-    difficulty: 'Application',
-    question:
-      'A toxin pokes holes in the inner mitochondrial membrane, allowing H⁺ ions to leak freely back into the matrix without passing through ATP synthase. What is the immediate effect on oxygen consumption and ATP synthesis?',
-    options: [
-      'O₂ consumption stops; ATP synthesis increases.',
-      'O₂ consumption decreases; ATP synthesis stays normal.',
-      'O₂ consumption continues (or increases); ATP synthesis drops sharply and heat increases.',
-      'Both glycolysis and the citric acid cycle shut down immediately.',
-    ],
-    answer: 2,
-    explanation:
-      'This is an <strong>uncoupler</strong> (like brown fat UCP1 / DNP). Without a steep H⁺ gradient, ATP synthase stalls—and the ETC actually runs <em>faster</em> consuming O₂ while releasing energy as heat.',
-  },
-  {
-    id: 'b180-5',
-    topic: 'Cellular Energetics',
+    id: 'b180-u5-2',
+    topic: 'Cell Processes',
     difficulty: 'Core',
     question:
-      'In eukaryotic cells, where does the carbon atom released as CO₂ during pyruvate oxidation and the citric acid cycle ultimately go?',
+      'During mitosis, which checkpoint ensures that every sister chromatid is properly attached to spindle microtubules before the cell triggers anaphase?',
     options: [
-      'It stays in the mitochondrial matrix to build ATP directly.',
-      'It is reduced to water by the electron transport chain.',
-      'It diffuses out of the cell as waste CO₂ (while O₂ accepts electrons to form H₂O).',
-      'It is incorporated into NADH.',
+      'G1 restriction checkpoint',
+      'G2/M DNA-damage checkpoint',
+      'M (spindle) checkpoint',
+      'S-phase origin checkpoint',
     ],
     answer: 2,
     explanation:
-      'Don’t confuse carbon fate with oxygen fate! Carbon leaves as <strong>CO₂</strong>; oxygen (O₂) is the final electron acceptor at Complex IV and becomes <strong>H₂O</strong>.',
+      'The <strong>M (spindle assembly) checkpoint</strong> pauses cells at metaphase until all kinetochores attach properly to opposite spindle poles, preventing unequal chromosome separation.',
   },
   {
-    id: 'b180-6',
-    topic: 'Cellular Energetics',
+    id: 'b180-u5-3',
+    topic: 'Cell Processes',
     difficulty: 'Application',
     question:
-      'If a plant is placed in the dark after a burst of bright light, why does the Calvin cycle stop shortly afterward even when plenty of CO₂ is available?',
+      'Why can a tiny amount of a single hormone (like epinephrine) trigger a massive cellular response inside a target liver cell?',
     options: [
-      'Rubisco is permanently denatured in darkness.',
-      'It runs out of ATP and NADPH supplied by the light-dependent reactions.',
-      'Water cannot enter the stomata in the dark.',
-      'Chlorophyll immediately releases all stored glucose.',
+      'One receptor permanently becomes a glucose molecule.',
+      'Each step in the signal transduction cascade amplifies the signal by activating many downstream molecules.',
+      'Hormones bypass membranes and replicate inside mitochondria.',
+      'Phosphorylation permanently locks the receptor in the off state.',
     ],
     answer: 1,
     explanation:
-      'Although the Calvin cycle does not absorb photons directly, it consumes <strong>ATP and NADPH</strong> made by the light reactions. Once those pools drain, carbon fixation stalls.',
-  },
-
-  // --- Cell Division & Genetics ---
-  {
-    id: 'b180-7',
-    topic: 'Cell Division & Genetics',
-    difficulty: 'Application',
-    question:
-      'A diploid organism has 2n = 12 chromosomes. At the end of Meiosis I (after telophase I & cytokinesis), how many chromosomes and sister chromatids are in each daughter cell?',
-    options: [
-      '12 chromosomes, 24 chromatids',
-      '6 chromosomes, 12 chromatids',
-      '6 chromosomes, 6 chromatids',
-      '12 chromosomes, 12 chromatids',
-    ],
-    answer: 1,
-    explanation:
-      'Meiosis I separates <em>homologous pairs</em>, cutting ploidy in half (12 → <strong>6 chromosomes</strong>). Sister chromatids remain attached until Meiosis II, so each cell has 6 × 2 = <strong>12 chromatids</strong>.',
-  },
-  {
-    id: 'b180-8',
-    topic: 'Cell Division & Genetics',
-    difficulty: 'Application',
-    question:
-      'In a cross AaBb × AaBb (independent assortment, complete dominance), what fraction of offspring are expected to show the dominant phenotype for A AND the recessive phenotype for b (A_bb)?',
-    options: ['1/16', '3/16', '6/16', '9/16'],
-    answer: 1,
-    explanation:
-      'Treat each gene separately with the multiplication rule: P(A_) = 3/4, P(bb) = 1/4. Multiply: (3/4) × (1/4) = <code>3/16</code>. Way faster than drawing a 16-box Punnett square!',
-  },
-  {
-    id: 'b180-9',
-    topic: 'Cell Division & Genetics',
-    difficulty: 'Data / Lab',
-    question:
-      'Two unaffected parents have a daughter affected by a rare genetic trait. Assuming complete penetrance and no new mutation, what is the MOST likely mode of inheritance?',
-    options: [
-      'Autosomal dominant',
-      'Autosomal recessive',
-      'X-linked dominant',
-      'Y-linked',
-    ],
-    answer: 1,
-    explanation:
-      'Unaffected parents having an affected child rules out dominant traits (parents would have to show it). Because the affected child is a daughter with an unaffected father, X-linked recessive is also ruled out—leaving <strong>autosomal recessive</strong>.',
-  },
-
-  // --- Molecular Biology ---
-  {
-    id: 'b180-10',
-    topic: 'Molecular Biology',
-    difficulty: 'Application',
-    question:
-      'Why must the lagging strand of DNA be synthesized discontinuously as Okazaki fragments?',
-    options: [
-      'DNA ligase can only join fragments on one strand.',
-      'DNA helicase unwinds the lagging strand more slowly.',
-      'DNA polymerase can only add nucleotides to a free 3′-OH end (5′ → 3′ synthesis).',
-      'RNA primase cannot bind near the replication fork origin.',
-    ],
-    answer: 2,
-    explanation:
-      'Because the two strands are antiparallel and DNA polymerase strictly synthesizes <strong>5′ → 3′</strong>, the lagging strand must synthesize away from the moving fork in short Okazaki fragments.',
-  },
-  {
-    id: 'b180-11',
-    topic: 'Molecular Biology',
-    difficulty: 'Application',
-    question:
-      'A single-base substitution inside a protein-coding exon changes a UAC codon (Tyr) into a UAG codon (Stop). What type of mutation is this, and what is its typical effect?',
-    options: [
-      'Silent mutation — identical protein',
-      'Missense mutation — one amino acid swapped',
-      'Nonsense mutation — premature stop codon producing a truncated protein',
-      'Frameshift mutation — shifts every downstream codon',
-    ],
-    answer: 2,
-    explanation:
-      'A substitution creating a premature stop codon (UAA, UAG, or UGA) is a <strong>nonsense mutation</strong>, typically producing a shortened, nonfunctional polypeptide.',
-  },
-  {
-    id: 'b180-12',
-    topic: 'Molecular Biology',
-    difficulty: 'Core',
-    question:
-      'Which statement accurately distinguishes eukaryotic mRNA processing from prokaryotic gene expression?',
-    options: [
-      'Prokaryotes add a 5′ cap and poly-A tail before translation.',
-      'Eukaryotes transcribe and translate the exact same mRNA molecule simultaneously in the cytoplasm.',
-      'Eukaryotic pre-mRNA undergoes 5′ capping, 3′ polyadenylation, and intron splicing before leaving the nucleus.',
-      'Introns are translated into functional domains in both groups.',
-    ],
-    answer: 2,
-    explanation:
-      'Eukaryotes separate transcription (nucleus) from translation (cytoplasm), allowing time for <strong>5′ cap</strong>, <strong>poly-A tail</strong>, and <strong>splicing out introns</strong> prior to nuclear export.',
+      '<strong>Signal amplification</strong> happens during transduction: one activated receptor turns on many G-proteins → many second-messenger molecules (e.g., cAMP) → huge numbers of phosphorylated target enzymes.',
   },
 ];
