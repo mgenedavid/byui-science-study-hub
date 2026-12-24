@@ -169,10 +169,10 @@ export const COURSES = [
       {
         id: 'b181-ecology-notes',
         title: 'Ecology Unit Notes',
-        meta: 'Coming soon (large PDF)',
+        meta: 'Unit notes · Google Drive',
         category: 'Ecology',
-        file: 'assets/notes/bio-181/ecology-notes.pdf',
-        ready: false,
+        externalUrl: 'https://drive.google.com/file/d/1xRSwMpHbMksSyUFe9B2vlwu0nywa-WK8/view?usp=sharing',
+        ready: true,
       },
       {
         id: 'b181-genetics-guide',
@@ -185,10 +185,10 @@ export const COURSES = [
       {
         id: 'b181-genetics-notes',
         title: 'Genetics Unit Notes',
-        meta: 'Coming soon (large PDF)',
+        meta: 'Unit notes · Google Drive',
         category: 'Genetics',
-        file: 'assets/notes/bio-181/genetics-notes.pdf',
-        ready: false,
+        externalUrl: 'https://drive.google.com/file/d/1JbLqz4m9HEtbAISwUMqn0ZDtFj5AIC84/view?usp=sharing',
+        ready: true,
       },
       {
         id: 'b181-evolution-guide',
