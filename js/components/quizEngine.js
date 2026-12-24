@@ -1,6 +1,6 @@
 /* ==========================================================================
    Practice Quiz Engine
-   Powers both CHEM 106 (ACS-Style Practice) and BIO 180 (TA-Style Practice).
+   Powers CHEM 106 (ACS-Style Practice).
    Modes: Study Mode (instant feedback) or Timed Sprint.
    Includes weak-topic score breakdown & missed-question retry.
    ========================================================================== */

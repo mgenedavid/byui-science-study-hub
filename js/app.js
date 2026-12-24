@@ -6,7 +6,6 @@
 import { COURSES, COURSE_MAP } from './data/courses.js';
 import { CHEM352_DECKS, CHEM352_CARDS } from './data/chem352-cards.js';
 import { CHEM106_TOPICS, CHEM106_QUESTIONS } from './data/chem106-quiz.js';
-import { BIO180_TOPICS, BIO180_QUESTIONS } from './data/bio180-quiz.js';
 import { mountNotesVault } from './components/notesVault.js';
 import { mountFlashcards } from './components/flashcards.js';
 import { mountQuiz } from './components/quizEngine.js';
@@ -28,13 +27,14 @@ function showToast(msg) {
 function getCourseMeta(course) {
   if (course.id === 'chem-352') return `${CHEM352_CARDS.length} cards`;
   if (course.id === 'chem-106') return `${CHEM106_QUESTIONS.length} questions`;
-  if (course.id === 'bio-180') return `${BIO180_QUESTIONS.length} questions`;
   const ready = course.notes.filter((n) => n.ready);
   if (ready.length) {
     const hasVideo = ready.some((n) => n.youtubeUrl);
     return `${ready.length} ${hasVideo ? 'items' : 'PDFs'} live`;
   }
-  return course.id === 'bio-460' ? `${course.categories.length - 1} units` : `${course.notes.length} PDFs`;
+  if (course.id === 'bio-460') return `${course.categories.length - 1} units`;
+  if (course.id === 'chem-481') return 'Notes soon';
+  return `${course.notes.length} PDFs`;
 }
 
 function renderStudyCard(c, idx) {
@@ -67,7 +67,7 @@ function renderHome() {
   document.title = 'Science Study Hub';
   headerRightEl.innerHTML = '';
 
-  const totalQuestions = CHEM106_QUESTIONS.length + BIO180_QUESTIONS.length;
+  const totalQuestions = CHEM106_QUESTIONS.length;
   const totalLivePdfs = COURSES.reduce(
     (sum, c) => sum + c.notes.filter((n) => n.ready).length,
     0
@@ -117,7 +117,6 @@ function renderCourse(course, requestedTab) {
     if (tabId === 'notes') return course.notes.length;
     if (tabId === 'flashcards') return CHEM352_CARDS.length;
     if (tabId === 'quiz' && course.id === 'chem-106') return CHEM106_QUESTIONS.length;
-    if (tabId === 'quiz' && course.id === 'bio-180') return BIO180_QUESTIONS.length;
     return '';
   }
 
@@ -183,15 +182,6 @@ function renderCourse(course, requestedTab) {
       topics: CHEM106_TOPICS,
       questions: CHEM106_QUESTIONS,
       secondsPerQuestion: 90,
-    });
-  } else if (activeTab === 'quiz' && course.id === 'bio-180') {
-    mountQuiz(mountEl, {
-      title: 'Practice Questions',
-      subtitle: 'Pick topics to drill exam-style reasoning.',
-      calloutHtml: '',
-      topics: BIO180_TOPICS,
-      questions: BIO180_QUESTIONS,
-      secondsPerQuestion: 75,
     });
   }
 }

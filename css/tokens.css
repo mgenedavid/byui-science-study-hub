@@ -32,6 +32,10 @@
   --anat-soft:      #f8eced;
   --anat-line:      #e5c6ca;
 
+  --biochem-accent: #1e5c63;
+  --biochem-soft:   #e8f3f4;
+  --biochem-line:   #b9d8db;
+
   /* Semantic feedback */
   --green-700: #1b6347;
   --green-100: #e9f3ee;

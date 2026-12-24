@@ -284,6 +284,12 @@ main {
   --course-line: var(--anat-line);
 }
 
+[data-accent="biochem"] {
+  --course-accent: var(--biochem-accent);
+  --course-soft: var(--biochem-soft);
+  --course-line: var(--biochem-line);
+}
+
 /* ---------- Course Page Shell ---------- */
 .course-hero {
   padding: var(--sp-7) 0 0;
