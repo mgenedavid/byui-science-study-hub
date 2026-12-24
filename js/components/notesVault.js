@@ -54,7 +54,7 @@ export function mountNotesVault(container, course) {
                 (note) => `
               <article class="note-row">
                 <div class="note-row-main">
-                  <div class="pdf-badge ${note.ready ? '' : 'is-pending'}" aria-hidden="true">PDF</div>
+                  <div class="pdf-badge ${note.ready ? '' : 'is-pending'}" aria-hidden="true">${note.youtubeUrl ? 'VID' : 'PDF'}</div>
                   <div class="note-info">
                     <div class="note-title">${escapeHtml(note.title)}</div>
                     <div class="note-sub">${escapeHtml(note.meta)}</div>
@@ -63,10 +63,15 @@ export function mountNotesVault(container, course) {
                 <div class="note-actions">
                   ${
                     note.ready
-                      ? `
-                        <button type="button" class="btn btn-secondary btn-sm" data-preview="${escapeAttr(note.id)}">View</button>
-                        <a class="btn btn-accent btn-sm" href="${escapeAttr(note.externalUrl || note.file)}" ${note.externalUrl ? 'target="_blank" rel="noopener noreferrer"' : 'download'}>${note.externalUrl ? 'Open' : 'Download'}</a>
-                      `
+                      ? note.youtubeUrl
+                        ? `
+                          <button type="button" class="btn btn-secondary btn-sm" data-preview="${escapeAttr(note.id)}">Watch</button>
+                          <a class="btn btn-accent btn-sm" href="${escapeAttr(note.youtubeUrl)}" target="_blank" rel="noopener noreferrer">YouTube</a>
+                        `
+                        : `
+                          <button type="button" class="btn btn-secondary btn-sm" data-preview="${escapeAttr(note.id)}">View</button>
+                          <a class="btn btn-accent btn-sm" href="${escapeAttr(note.externalUrl || note.file)}" ${note.externalUrl ? 'target="_blank" rel="noopener noreferrer"' : 'download'}>${note.externalUrl ? 'Open' : 'Download'}</a>
+                        `
                       : `<span class="tag">Soon</span>`
                   }
                 </div>

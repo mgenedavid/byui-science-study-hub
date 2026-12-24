@@ -29,8 +29,12 @@ function getCourseMeta(course) {
   if (course.id === 'chem-352') return `${CHEM352_CARDS.length} cards`;
   if (course.id === 'chem-106') return `${CHEM106_QUESTIONS.length} questions`;
   if (course.id === 'bio-180') return `${BIO180_QUESTIONS.length} questions`;
-  const readyCount = course.notes.filter((n) => n.ready).length;
-  return readyCount ? `${readyCount} PDFs live` : `${course.notes.length} PDFs`;
+  const ready = course.notes.filter((n) => n.ready);
+  if (ready.length) {
+    const hasVideo = ready.some((n) => n.youtubeUrl);
+    return `${ready.length} ${hasVideo ? 'items' : 'PDFs'} live`;
+  }
+  return course.id === 'bio-460' ? `${course.categories.length - 1} units` : `${course.notes.length} PDFs`;
 }
 
 function renderStudyCard(c, idx) {

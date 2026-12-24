@@ -54,6 +54,14 @@ function toDriveEmbedUrl(url) {
   return m ? `https://drive.google.com/file/d/${m[1]}/preview` : url;
 }
 
+function toYouTubeEmbedUrl(url) {
+  const m =
+    url.match(/[?&]v=([^&#]+)/) ||
+    url.match(/youtu\.be\/([^?&#]+)/) ||
+    url.match(/youtube(?:-nocookie)?\.com\/embed\/([^?&#]+)/);
+  return m ? `https://www.youtube-nocookie.com/embed/${m[1]}?rel=0` : url;
+}
+
 export function openPdfModal(note, courseCode) {
   const modal = ensureModal();
   const titleEl = modal.querySelector('#pdfModalTitle');
@@ -64,7 +72,13 @@ export function openPdfModal(note, courseCode) {
   titleEl.textContent = note.title;
   subEl.textContent = `${courseCode} · ${note.category}`;
 
-  if (note.ready && (note.externalUrl || note.file)) {
+  if (note.ready && note.youtubeUrl) {
+    dlEl.href = note.youtubeUrl;
+    dlEl.removeAttribute('download');
+    dlEl.textContent = 'Open on YouTube';
+    dlEl.style.display = 'inline-flex';
+    bodyEl.innerHTML = `<iframe class="pdf-frame" src="${toYouTubeEmbedUrl(note.youtubeUrl)}" title="${note.title}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+  } else if (note.ready && (note.externalUrl || note.file)) {
     const src = note.externalUrl ? toDriveEmbedUrl(note.externalUrl) : `${note.file}#toolbar=1`;
     dlEl.href = note.externalUrl || note.file;
     if (note.externalUrl) {
@@ -82,7 +96,7 @@ export function openPdfModal(note, courseCode) {
       <div class="pdf-placeholder">
         <h3>Not uploaded yet</h3>
         <p>Add this PDF to the folder below (or link a Google Drive URL for files over 10&nbsp;MB).</p>
-        <div class="code-path">${note.file}</div>
+        <div class="code-path">${note.file || ''}</div>
         <div>
           <button class="btn btn-primary btn-sm" type="button" id="pdfPlaceholderDone">Close</button>
         </div>
