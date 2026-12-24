@@ -109,7 +109,7 @@ export const COURSES = [
     id: 'bio-180',
     code: 'BIO 180',
     title: 'Intro to Biology I',
-    summary: 'Exam-style practice questions and PDF notes.',
+    summary: 'Practice questions and PDF notes.',
     description: 'Original TA-style questions focused on common exam traps.',
     accent: 'bio',
     defaultTab: 'quiz',
