@@ -5,8 +5,11 @@
    keyboard shortcuts (Space, ←, →), and full reference list toggle.
    ========================================================================== */
 
-export function mountFlashcards(container, decks, allCards, showToast) {
-  let activeDeck = 'All Decks';
+import { openPdfModal, toDriveDownloadUrl } from './pdfModal.js';
+
+export function mountFlashcards(container, decks, allCards, showToast, options = {}) {
+  const { anki = null, units = [] } = options;
+  let activeDeck = 'All Units';
   let mode = 'predict-product'; // 'predict-product' | 'predict-reagent'
   let showList = false;
 
@@ -24,7 +27,7 @@ export function mountFlashcards(container, decks, allCards, showToast) {
   }
 
   function filteredCards() {
-    return activeDeck === 'All Decks'
+    return activeDeck === 'All Units'
       ? allCards
       : allCards.filter((c) => c.deck === activeDeck);
   }
@@ -102,6 +105,72 @@ export function mountFlashcards(container, decks, allCards, showToast) {
     document.addEventListener('keydown', keyHandler);
   }
 
+  function renderAnkiBanner() {
+    if (!anki) return '';
+    const href = anki.externalUrl ? toDriveDownloadUrl(anki.externalUrl) : anki.file;
+    const sizeLabel = anki.size ? ` (${anki.size})` : '';
+    return `
+      <div class="anki-banner">
+        <div class="anki-banner-left">
+          <div class="anki-badge" aria-hidden="true">ANKI</div>
+          <div>
+            <div class="anki-title">${anki.title}</div>
+            <div class="anki-meta">${anki.meta}${anki.size ? ` · ${anki.size}` : ''}</div>
+          </div>
+        </div>
+        ${
+          anki.ready
+            ? `<a class="btn btn-accent btn-sm" href="${href}" ${anki.externalUrl ? 'target="_blank" rel="noopener noreferrer"' : 'download'}>Download Anki Deck${sizeLabel}</a>`
+            : `<button type="button" class="btn btn-secondary btn-sm" id="fcAnkiPending">Download Anki Deck &middot; Soon</button>`
+        }
+      </div>
+    `;
+  }
+
+  function renderUnitStrip() {
+    if (!units.length) return '';
+    return `
+      <div class="unit-strip" aria-label="CHEM 352 units">
+        ${units
+          .map((u) => {
+            const count = allCards.filter((c) => c.deck === u.deck).length;
+            const isSelected = activeDeck === u.deck;
+            const href = u.externalUrl ? toDriveDownloadUrl(u.externalUrl) : u.file;
+            const sizeLabel = u.size ? ` (${u.size})` : '';
+            return `
+              <article class="unit-card ${isSelected ? 'is-active' : ''}">
+                <div>
+                  <div class="unit-card-head">
+                    <div class="unit-card-title">${u.title}</div>
+                    <span class="unit-card-count">${count} cards</span>
+                  </div>
+                </div>
+                <div class="unit-card-sub">${u.subtitle}</div>
+                <div class="unit-card-actions">
+                  <button
+                    type="button"
+                    class="btn ${isSelected ? 'btn-accent' : 'btn-primary'} btn-sm"
+                    data-practice-unit="${u.deck}"
+                  >${isSelected ? 'Practicing Now' : `Practice ${u.title}`}</button>
+                  ${
+                    u.ready
+                      ? `<div style="display:flex;gap:6px;">
+                          <button type="button" class="btn btn-secondary btn-sm" data-view-unit="${u.id}">View</button>
+                          <a class="btn btn-secondary btn-sm unit-print-btn" href="${href}" ${u.externalUrl ? 'target="_blank" rel="noopener noreferrer"' : 'download'}>Print PDF${sizeLabel}</a>
+                        </div>`
+                      : `<button type="button" class="btn btn-secondary btn-sm unit-print-btn" data-print-pending="${u.title}">
+                          Printable PDF &middot; Soon
+                        </button>`
+                  }
+                </div>
+              </article>
+            `;
+          })
+          .join('')}
+      </div>
+    `;
+  }
+
   function render() {
     const totalInDeck = filteredCards().length;
     const doneCount = mastered.size;
@@ -110,7 +179,10 @@ export function mountFlashcards(container, decks, allCards, showToast) {
 
     container.innerHTML = `
       <div class="fc-shell">
-        <div class="fc-controls-top">
+        ${renderAnkiBanner()}
+        ${renderUnitStrip()}
+
+        <div class="fc-controls-top" id="fcTrainerTop">
           <div class="fc-deck-select" role="group" aria-label="Filter flashcard deck">
             ${decks
               .map(
@@ -271,6 +343,46 @@ export function mountFlashcards(container, decks, allCards, showToast) {
     `;
 
     // Events
+    container.querySelector('#fcAnkiPending')?.addEventListener('click', () => {
+      if (showToast) showToast('Anki deck (.apkg) coming soon — upload it to enable download.');
+    });
+
+    container.querySelectorAll('[data-practice-unit]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeDeck = btn.getAttribute('data-practice-unit');
+        showList = false;
+        resetDeck();
+        const top = container.querySelector('#fcTrainerTop');
+        if (top) window.scrollTo({ top: Math.max(0, top.offsetTop - 80), behavior: 'smooth' });
+      });
+    });
+
+    container.querySelectorAll('[data-view-unit]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const unit = units.find((u) => u.id === btn.getAttribute('data-view-unit'));
+        if (unit) {
+          openPdfModal(
+            {
+              title: unit.printTitle || `${unit.title} — Printable Flashcards`,
+              category: unit.title,
+              size: unit.size,
+              file: unit.file,
+              externalUrl: unit.externalUrl,
+              ready: unit.ready,
+            },
+            'CHEM 352'
+          );
+        }
+      });
+    });
+
+    container.querySelectorAll('[data-print-pending]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const unitName = btn.getAttribute('data-print-pending');
+        if (showToast) showToast(`${unitName} printable PDF coming soon.`);
+      });
+    });
+
     container.querySelectorAll('[data-deck]').forEach((btn) => {
       btn.addEventListener('click', () => {
         activeDeck = btn.getAttribute('data-deck');

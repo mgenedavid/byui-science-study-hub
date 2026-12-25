@@ -7,6 +7,139 @@
   margin: 0 auto;
 }
 
+/* ---------- Top Anki Deck Download Banner ---------- */
+.anki-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-4);
+  padding: 16px 20px;
+  margin-bottom: var(--sp-5);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  box-shadow:
+    0 1px 2px rgba(23, 24, 28, 0.04),
+    0 8px 22px -14px rgba(23, 24, 28, 0.09);
+  flex-wrap: wrap;
+}
+
+.anki-banner-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+
+.anki-badge {
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  background: var(--ochem-soft);
+  color: var(--ochem-accent);
+  display: grid;
+  place-items: center;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  flex-shrink: 0;
+}
+
+.anki-title {
+  font-weight: 600;
+  font-size: var(--text-base);
+  color: var(--ink);
+}
+
+.anki-meta {
+  font-size: var(--text-xs);
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+/* ---------- 3-Unit Practice + Printable Row ---------- */
+.unit-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: var(--sp-6);
+}
+
+.unit-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  box-shadow: 0 1px 2px rgba(23, 24, 28, 0.03);
+  transition: border-color var(--t-fast) var(--ease), box-shadow var(--t-fast) var(--ease);
+}
+
+.unit-card.is-active {
+  border-color: var(--ochem-accent);
+  box-shadow: 0 0 0 1px var(--ochem-accent), 0 8px 20px -12px rgba(154, 70, 24, 0.28);
+}
+
+.unit-card-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.unit-card-title {
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.unit-card-count {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+
+.unit-card-sub {
+  font-size: var(--text-xs);
+  color: var(--muted);
+  margin-top: -8px;
+}
+
+.unit-card-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-top: auto;
+}
+
+.unit-card-actions .btn {
+  width: 100%;
+  justify-content: center;
+}
+
+.unit-print-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+@media (max-width: 680px) {
+  .unit-strip {
+    grid-template-columns: 1fr;
+  }
+  .anki-banner {
+    align-items: flex-start;
+  }
+  .anki-banner .btn {
+    width: 100%;
+  }
+}
+
 .fc-controls-top {
   display: flex;
   align-items: center;

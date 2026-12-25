@@ -4,7 +4,7 @@
    ========================================================================== */
 
 import { COURSES, COURSE_MAP } from './data/courses.js';
-import { CHEM352_DECKS, CHEM352_CARDS } from './data/chem352-cards.js';
+import { CHEM352_ANKI, CHEM352_UNITS, CHEM352_DECKS, CHEM352_CARDS } from './data/chem352-cards.js';
 import { CHEM106_TOPICS, CHEM106_QUESTIONS } from './data/chem106-quiz.js';
 import { mountNotesVault } from './components/notesVault.js';
 import { mountFlashcards } from './components/flashcards.js';
@@ -168,7 +168,10 @@ function renderCourse(course, requestedTab) {
   if (activeTab === 'notes') {
     mountNotesVault(mountEl, course);
   } else if (activeTab === 'flashcards' && course.id === 'chem-352') {
-    mountFlashcards(mountEl, CHEM352_DECKS, CHEM352_CARDS, showToast);
+    mountFlashcards(mountEl, CHEM352_DECKS, CHEM352_CARDS, showToast, {
+      anki: CHEM352_ANKI,
+      units: CHEM352_UNITS,
+    });
   } else if (activeTab === 'quiz' && course.id === 'chem-106') {
     mountQuiz(mountEl, {
       title: 'ACS-Style Practice',
