@@ -54,6 +54,11 @@ function toDriveEmbedUrl(url) {
   return m ? `https://drive.google.com/file/d/${m[1]}/preview` : url;
 }
 
+export function toDriveDownloadUrl(url) {
+  const m = url.match(/drive\.google\.com\/file\/d\/([^/]+)/);
+  return m ? `https://drive.usercontent.google.com/download?id=${m[1]}&export=download` : url;
+}
+
 function toYouTubeEmbedUrl(url) {
   const m =
     url.match(/[?&]v=([^&#]+)/) ||
@@ -70,7 +75,7 @@ export function openPdfModal(note, courseCode) {
   const dlEl = modal.querySelector('#pdfModalDownload');
 
   titleEl.textContent = note.title;
-  subEl.textContent = `${courseCode} · ${note.category}`;
+  subEl.textContent = `${courseCode} · ${note.category}${note.size ? ` · ${note.size}` : ''}`;
 
   if (note.ready && note.youtubeUrl) {
     dlEl.href = note.youtubeUrl;
@@ -80,14 +85,13 @@ export function openPdfModal(note, courseCode) {
     bodyEl.innerHTML = `<iframe class="pdf-frame" src="${toYouTubeEmbedUrl(note.youtubeUrl)}" title="${note.title}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
   } else if (note.ready && (note.externalUrl || note.file)) {
     const src = note.externalUrl ? toDriveEmbedUrl(note.externalUrl) : `${note.file}#toolbar=1`;
-    dlEl.href = note.externalUrl || note.file;
+    dlEl.href = note.externalUrl ? toDriveDownloadUrl(note.externalUrl) : note.file;
     if (note.externalUrl) {
       dlEl.removeAttribute('download');
-      dlEl.textContent = 'Open in Drive';
     } else {
       dlEl.setAttribute('download', '');
-      dlEl.textContent = 'Download';
     }
+    dlEl.textContent = `Download${note.size ? ` (${note.size})` : ''}`;
     dlEl.style.display = 'inline-flex';
     bodyEl.innerHTML = `<iframe class="pdf-frame" src="${src}" title="${note.title}"></iframe>`;
   } else {

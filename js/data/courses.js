@@ -88,7 +88,8 @@ export const COURSES = [
       {
         id: 'c481-unit-1',
         title: 'Unit 1 Notes',
-        meta: 'Unit 1 · Google Drive',
+        meta: 'PDF · 37 MB',
+        size: '37 MB',
         category: 'Units 1–5',
         externalUrl: 'https://drive.google.com/file/d/1eTzquwfcNBeY1mL1CjokfJ3DKKdXKV9U/view?usp=sharing',
         ready: true,
@@ -96,7 +97,8 @@ export const COURSES = [
       {
         id: 'c481-unit-2',
         title: 'Unit 2 Notes',
-        meta: 'Unit 2 · Google Drive',
+        meta: 'PDF · 46 MB',
+        size: '46 MB',
         category: 'Units 1–5',
         externalUrl: 'https://drive.google.com/file/d/15do2kgu-XB6cvZM8Bz4efHgnDxyyVN-_/view?usp=sharing',
         ready: true,
@@ -104,7 +106,8 @@ export const COURSES = [
       {
         id: 'c481-unit-3',
         title: 'Unit 3 Notes',
-        meta: 'Unit 3 · Google Drive',
+        meta: 'PDF · 39 MB',
+        size: '39 MB',
         category: 'Units 1–5',
         externalUrl: 'https://drive.google.com/file/d/11A1WmY8mA9KdMyIo_D7r1rahdSan3DLL/view?usp=sharing',
         ready: true,
@@ -112,7 +115,8 @@ export const COURSES = [
       {
         id: 'c481-unit-4',
         title: 'Unit 4 Notes',
-        meta: 'Unit 4 · Google Drive',
+        meta: 'PDF · 41 MB',
+        size: '41 MB',
         category: 'Units 1–5',
         externalUrl: 'https://drive.google.com/file/d/1GHpZnpedg_fjz4z4-x3zICB182OA7yvz/view?usp=sharing',
         ready: true,
@@ -120,7 +124,8 @@ export const COURSES = [
       {
         id: 'c481-unit-5',
         title: 'Unit 5 Notes',
-        meta: 'Unit 5 · Google Drive',
+        meta: 'PDF · 74 MB (large file)',
+        size: '74 MB',
         category: 'Units 1–5',
         externalUrl: 'https://drive.google.com/file/d/1y1kVrJGciZTDdquP5BLOpO7wfKVpH83m/view?usp=sharing',
         ready: true,
@@ -143,7 +148,8 @@ export const COURSES = [
       {
         id: 'b181-ecology-guide',
         title: 'Ecology Study Guide',
-        meta: '4 pages · PDF',
+        meta: '4 pages · 133 KB',
+        size: '133 KB',
         category: 'Ecology',
         file: 'assets/notes/bio-181/BIO_181_Ecology_Study_Guide.pdf',
         ready: true,
@@ -151,7 +157,8 @@ export const COURSES = [
       {
         id: 'b181-ecology-notes',
         title: 'Ecology Unit Notes',
-        meta: 'Unit notes · Google Drive',
+        meta: 'PDF · 39 MB',
+        size: '39 MB',
         category: 'Ecology',
         externalUrl: 'https://drive.google.com/file/d/1xRSwMpHbMksSyUFe9B2vlwu0nywa-WK8/view?usp=sharing',
         ready: true,
@@ -159,7 +166,8 @@ export const COURSES = [
       {
         id: 'b181-genetics-guide',
         title: 'Genetics Study Guide',
-        meta: '6 pages · PDF',
+        meta: '6 pages · 128 KB',
+        size: '128 KB',
         category: 'Genetics',
         file: 'assets/notes/bio-181/BIO_181_Genetics_Study_Guide.pdf',
         ready: true,
@@ -167,7 +175,8 @@ export const COURSES = [
       {
         id: 'b181-genetics-notes',
         title: 'Genetics Unit Notes',
-        meta: 'Unit notes · Google Drive',
+        meta: 'PDF · 43 MB',
+        size: '43 MB',
         category: 'Genetics',
         externalUrl: 'https://drive.google.com/file/d/1JbLqz4m9HEtbAISwUMqn0ZDtFj5AIC84/view?usp=sharing',
         ready: true,
@@ -175,7 +184,8 @@ export const COURSES = [
       {
         id: 'b181-evolution-guide',
         title: 'Evolution Study Guide',
-        meta: '4 pages · PDF',
+        meta: '4 pages · 136 KB',
+        size: '136 KB',
         category: 'Evolution',
         file: 'assets/notes/bio-181/BIO_181_Evolution_Study_Guide.pdf',
         ready: true,

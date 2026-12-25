@@ -2,7 +2,7 @@
    Notes Vault Component — Clean Grouped PDF List
    ========================================================================== */
 
-import { openPdfModal } from './pdfModal.js';
+import { openPdfModal, toDriveDownloadUrl } from './pdfModal.js';
 
 export function mountNotesVault(container, course) {
   let activeCategory = 'All';
@@ -70,7 +70,7 @@ export function mountNotesVault(container, course) {
                         `
                         : `
                           <button type="button" class="btn btn-secondary btn-sm" data-preview="${escapeAttr(note.id)}">View</button>
-                          <a class="btn btn-accent btn-sm" href="${escapeAttr(note.externalUrl || note.file)}" ${note.externalUrl ? 'target="_blank" rel="noopener noreferrer"' : 'download'}>${note.externalUrl ? 'Open' : 'Download'}</a>
+                          <a class="btn btn-accent btn-sm" href="${escapeAttr(note.externalUrl ? toDriveDownloadUrl(note.externalUrl) : note.file)}" ${note.externalUrl ? 'target="_blank" rel="noopener noreferrer"' : 'download'}>Download${note.size ? ` (${escapeHtml(note.size)})` : ''}</a>
                         `
                       : `<span class="tag">Soon</span>`
                   }
