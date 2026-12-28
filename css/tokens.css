@@ -1,32 +1,31 @@
 /* ==========================================================================
-   Margin Notes — Light & Dark Design Tokens
-   Clean off-white/gray paper canvas (or soft warm charcoal in dark mode),
-   single muted terracotta accent, soft pastel sage for Got It / Correct.
-   IBM Plex Sans everywhere for clean labels; IBM Plex Mono for math/keys.
+   Margin Notes — Muted Pine, Archival Paper & Deep Charcoal Tokens
+   Restrained luxury-stationery palette: crisp paper, deep ink-black,
+   and muted pine green. Tuned cleanly for both light and dark modes.
    ========================================================================== */
 
 :root {
-  /* Light mode (default) */
-  --bg:           #f2f2ef;
-  --dot-color:    rgba(31, 30, 32, 0.11);
-  --header-bg:    rgba(242, 242, 239, 0.94);
-  --footer-bg:    rgba(242, 242, 239, 0.92);
+  /* Light mode — archival paper, deep black ink, muted pine */
+  --bg:           #f2f3f0;
+  --dot-color:    rgba(23, 25, 24, 0.105);
+  --header-bg:    rgba(242, 243, 240, 0.93);
+  --footer-bg:    rgba(242, 243, 240, 0.93);
   --surface:      #ffffff;
-  --surface-alt:  #e9e8e4;
-  --note-hover:   #faf9f7;
-  --fc-back-bg:   #fbf6f3;
-  --ink:          #1f1e20;
-  --ink-soft:     #494649;
-  --muted:        #696467;
-  --subtle:       #7f7a7d;
-  --line:         #d6d5d0;
-  --line-strong:  #b8b6b0;
+  --surface-alt:  #e8ebe8;
+  --note-hover:   #f8faf8;
+  --fc-back-bg:   #f7faf8;
+  --ink:          #171918;
+  --ink-soft:     #424744;
+  --muted:        #616864;
+  --subtle:       #777f7a;
+  --line:         #d3d7d3;
+  --line-strong:  #b5bbb5;
 
-  /* Single restrained muted terracotta accent */
-  --accent:       #8a4c44;
-  --accent-hover: #733c35;
-  --accent-soft:  #f2e5e1;
-  --accent-line:  #d1b5ae;
+  /* Single restrained muted pine accent */
+  --accent:       #2f5d4e;
+  --accent-hover: #23473b;
+  --accent-soft:  #e5eee9;
+  --accent-line:  #b8cec3;
 
   /* Course aliases kept unified */
   --bio-accent:     var(--accent);
@@ -49,22 +48,22 @@
   --biochem-soft:   var(--accent-soft);
   --biochem-line:   var(--accent-line);
 
-  /* Semantic feedback — soft pastel sage green for Got It / Correct */
-  --green-700:     #2e5e46;
-  --green-100:     #e2eee7;
-  --green-200:     #b8d3c3;
-  --got-hover:     #d1e4d9;
+  /* Semantic feedback — harmonized with muted pine */
+  --green-700:     #24543d;
+  --green-100:     #e3eee7;
+  --green-200:     #b4cebf;
+  --got-hover:     #d1e3d8;
   --review-right:  #f2f7f4;
 
-  --amber-800:     #7c5222;
-  --amber-100:     #f7ecdc;
-  --amber-200:     #dfc6a2;
-  --still-hover:   #eedec7;
+  --amber-800:     #6e542a;
+  --amber-100:     #f4efe4;
+  --amber-200:     #d9cbb0;
+  --still-hover:   #eae2d1;
 
-  --red-700:       #8f323a;
-  --red-100:       #f8e2e4;
-  --red-200:       #dfb7bc;
-  --review-wrong:  #fdf6f6;
+  --red-700:       #7d3438;
+  --red-100:       #f6e7e7;
+  --red-200:       #d8b7b8;
+  --review-wrong:  #faf3f3;
 
   /* Typography */
   --font-serif: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
@@ -102,8 +101,8 @@
   /* Flat design */
   --shadow-xs: none;
   --shadow-sm: none;
-  --shadow-md: 0 2px 6px rgba(24, 24, 27, 0.1);
-  --shadow-lg: 0 12px 32px rgba(24, 24, 27, 0.22);
+  --shadow-md: 0 2px 6px rgba(17, 19, 18, 0.1);
+  --shadow-lg: 0 12px 32px rgba(17, 19, 18, 0.22);
 
   /* Layout */
   --nav-h: 60px;
@@ -116,27 +115,27 @@
   --t-base: 210ms;
 }
 
-/* ---------- Dark Mode (soft warm charcoal + muted terracotta) ---------- */
+/* ---------- Dark Mode — Deep Obsidian Charcoal + Muted Sage-Pine ---------- */
 [data-theme="dark"] {
-  --bg:           #151414;
-  --dot-color:    rgba(255, 255, 255, 0.08);
-  --header-bg:    rgba(21, 20, 20, 0.92);
-  --footer-bg:    rgba(21, 20, 20, 0.92);
-  --surface:      #1e1c1c;
-  --surface-alt:  #292626;
-  --note-hover:   #242121;
-  --fc-back-bg:   #232020;
-  --ink:          #efeae7;
-  --ink-soft:     #c8c0bb;
-  --muted:        #9c938d;
-  --subtle:       #7f7671;
-  --line:         #34302f;
-  --line-strong:  #4c4645;
+  --bg:           #111312;
+  --dot-color:    rgba(255, 255, 255, 0.075);
+  --header-bg:    rgba(17, 19, 18, 0.92);
+  --footer-bg:    rgba(17, 19, 18, 0.92);
+  --surface:      #191c1a;
+  --surface-alt:  #232724;
+  --note-hover:   #1f2321;
+  --fc-back-bg:   #1d211f;
+  --ink:          #edf0ed;
+  --ink-soft:     #c3c9c5;
+  --muted:        #949d97;
+  --subtle:       #767f79;
+  --line:         #2d322f;
+  --line-strong:  #434a45;
 
-  --accent:       #c98277;
-  --accent-hover: #d8968c;
-  --accent-soft:  rgba(201, 130, 119, 0.14);
-  --accent-line:  rgba(201, 130, 119, 0.38);
+  --accent:       #8bbca8;
+  --accent-hover: #a1ccb9;
+  --accent-soft:  rgba(139, 188, 168, 0.13);
+  --accent-line:  rgba(139, 188, 168, 0.34);
 
   --green-700:     #9fd0b4;
   --green-100:     rgba(159, 208, 180, 0.14);
@@ -144,16 +143,16 @@
   --got-hover:     rgba(159, 208, 180, 0.22);
   --review-right:  rgba(159, 208, 180, 0.08);
 
-  --amber-800:     #e2b87e;
-  --amber-100:     rgba(226, 184, 126, 0.14);
-  --amber-200:     rgba(226, 184, 126, 0.34);
-  --still-hover:   rgba(226, 184, 126, 0.22);
+  --amber-800:     #dec392;
+  --amber-100:     rgba(222, 195, 146, 0.13);
+  --amber-200:     rgba(222, 195, 146, 0.32);
+  --still-hover:   rgba(222, 195, 146, 0.2);
 
-  --red-700:       #e3939a;
-  --red-100:       rgba(227, 147, 154, 0.14);
-  --red-200:       rgba(227, 147, 154, 0.34);
-  --review-wrong:  rgba(227, 147, 154, 0.08);
+  --red-700:       #df9a9e;
+  --red-100:       rgba(223, 154, 158, 0.13);
+  --red-200:       rgba(223, 154, 158, 0.32);
+  --review-wrong:  rgba(223, 154, 158, 0.08);
 
-  --shadow-md: 0 2px 8px rgba(0, 0, 0, 0.4);
-  --shadow-lg: 0 18px 42px rgba(0, 0, 0, 0.6);
+  --shadow-md: 0 2px 8px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 18px 42px rgba(0, 0, 0, 0.65);
 }

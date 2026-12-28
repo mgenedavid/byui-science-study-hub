@@ -229,7 +229,7 @@ main {
 }
 
 .btn-primary:hover {
-  background: #403033;
+  background: #2c312e;
 }
 
 .btn-accent {
@@ -243,7 +243,7 @@ main {
 
 [data-theme="dark"] .btn-primary {
   background: var(--ink);
-  color: #151414;
+  color: #111312;
 }
 
 [data-theme="dark"] .btn-primary:hover {
@@ -254,12 +254,12 @@ main {
 [data-theme="dark"] .home-btn:hover,
 [data-theme="dark"] .filter-pill.is-active,
 [data-theme="dark"] .quiz-opt.is-selected .quiz-opt-letter {
-  color: #151414;
+  color: #111312;
 }
 
 [data-theme="dark"] .toast {
   background: var(--ink);
-  color: #151414;
+  color: #111312;
 }
 
 .btn-secondary {
