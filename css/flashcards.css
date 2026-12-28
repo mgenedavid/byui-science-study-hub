@@ -244,7 +244,7 @@
 
 .fc-face-back {
   transform: rotateY(180deg);
-  background: #fafafa;
+  background: #fbf6f3;
   border-color: var(--ink);
 }
 
@@ -375,7 +375,7 @@ kbd {
 }
 
 .btn-got:hover {
-  background: #d5ebdf;
+  background: #e4d5d2;
 }
 
 .fc-complete {

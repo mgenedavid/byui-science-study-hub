@@ -79,16 +79,16 @@
   pointer-events: none;
 }
 
-/* Dark graphite scrim for sharp legibility over the artwork */
+/* Warm espresso scrim for sharp legibility over the artwork */
 .card-scrim {
   position: absolute;
   inset: 0;
   z-index: 1;
   background: linear-gradient(
     145deg,
-    rgba(16, 16, 18, 0.88) 0%,
-    rgba(18, 18, 21, 0.72) 55%,
-    rgba(14, 14, 16, 0.46) 100%
+    rgba(30, 21, 23, 0.88) 0%,
+    rgba(34, 24, 26, 0.72) 55%,
+    rgba(24, 17, 19, 0.46) 100%
   );
   opacity: 0;
   transition: opacity 320ms var(--ease);
@@ -109,14 +109,14 @@
   margin-bottom: var(--sp-5);
 }
 
-/* Plain crisp course code — no dot, no pastel pill */
+/* Plain crisp course code — single muted terracotta accent from same palette */
 .card-code {
   font-family: var(--font-mono);
   font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--muted);
+  color: var(--accent);
   transition: color 240ms var(--ease);
 }
 

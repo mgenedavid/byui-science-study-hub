@@ -1,27 +1,29 @@
 /* ==========================================================================
-   Science Study Hub — Monochrome Paper & Graphite Design Tokens
-   Single cohesive neutral palette matching the background and 3D artwork.
+   Science Study Hub — Muted Warm Pastel Palette
+   Soft dusty blush, linen sand, clay taupe, and muted terracotta accent.
+   Zero green, zero blue. Single cohesive family across all 5 courses.
    IBM Plex Sans + IBM Plex Mono, flat crisp hairline borders.
    ========================================================================== */
 
 :root {
-  /* Single unified neutral palette */
-  --bg:           #f2f2ef;
-  --surface:      #ffffff;
-  --surface-alt:  #e9e8e4;
-  --ink:          #18181b;
-  --ink-soft:     #3f3f46;
-  --muted:        #63636b;
-  --subtle:       #76767f;
-  --line:         #d5d4cf;
-  --line-strong:  #b8b6af;
+  /* Unified soft warm pastel palette (linen / dusty blush / clay / espresso) */
+  --bg:           #f6efe9;   /* Soft warm blush-linen canvas */
+  --surface:      #fffcfa;   /* Clean warm ivory card surface */
+  --surface-alt:  #ede1d9;   /* Muted dusty sand-blush surface */
+  --ink:          #2c2123;   /* Warm deep espresso-charcoal ink */
+  --ink-soft:     #544245;   /* Muted cocoa reading text */
+  --muted:        #735d60;   /* Soft dusty plum-gray captions (5.4:1 on white) */
+  --subtle:       #887174;
+  --line:         #d9c8be;   /* Crisp warm clay border */
+  --line-strong:  #bda79c;
 
-  /* Unified accent across ALL 5 courses (same palette as background/ink) */
-  --accent:       #18181b;
-  --accent-soft:  #e9e8e4;
-  --accent-line:  #a3a29b;
+  /* Single restrained accent across ALL 5 courses (muted dusty terracotta) */
+  --accent:       #8a4c44;   /* 5.9:1 with white text */
+  --accent-hover: #733c35;
+  --accent-soft:  #f2e2dc;   /* Soft muted blush-clay tint */
+  --accent-line:  #cfaea4;
 
-  /* Course aliases kept unified — no rainbow per-class colors */
+  /* Course aliases kept unified in the same pastel family */
   --bio-accent:     var(--accent);
   --bio-soft:       var(--accent-soft);
   --bio-line:       var(--accent-line);
@@ -42,18 +44,18 @@
   --biochem-soft:   var(--accent-soft);
   --biochem-line:   var(--accent-line);
 
-  /* Semantic feedback ONLY (used strictly for right/wrong/recall states) */
-  --green-700: #1f5f43;
-  --green-100: #ebf3ee;
-  --green-200: #bed6c8;
+  /* Semantic feedback — staying warm (no green, no blue) */
+  --green-700: #4a3337;      /* Deep warm plum-espresso for Correct / Got It */
+  --green-100: #efe5e3;
+  --green-200: #ccb7b4;
 
-  --amber-800: #7a4b12;
-  --amber-100: #f6efe4;
-  --amber-200: #e2cfa9;
+  --amber-800: #7c5222;      /* Soft muted honey-oat for Still Learning */
+  --amber-100: #f7ecdc;
+  --amber-200: #dfc6a2;
 
-  --red-700:   #8f242c;
-  --red-100:   #f8eced;
-  --red-200:   #e3c2c5;
+  --red-700:   #8f323a;      /* Muted dusty berry-rose for Wrong */
+  --red-100:   #f8e2e4;
+  --red-200:   #dfb7bc;
 
   /* Typography — grounded, clean, non-AI-template pairing */
   --font-serif: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
@@ -88,11 +90,11 @@
   --r-xl:   10px;
   --r-pill: 4px;
 
-  /* Flat design — no fuzzy SaaS drop shadows */
+  /* Flat design — crisp hairline borders instead of fuzzy shadows */
   --shadow-xs: none;
   --shadow-sm: none;
-  --shadow-md: 0 2px 6px rgba(24, 24, 27, 0.08);
-  --shadow-lg: 0 12px 32px rgba(24, 24, 27, 0.18);
+  --shadow-md: 0 2px 6px rgba(44, 33, 35, 0.08);
+  --shadow-lg: 0 12px 32px rgba(44, 33, 35, 0.18);
 
   /* Layout */
   --nav-h: 60px;
