@@ -21,12 +21,13 @@ body {
   line-height: 1.55;
   color: var(--ink);
   background-color: var(--bg);
-  background-image: radial-gradient(rgba(31, 30, 32, 0.11) 1px, transparent 1px);
+  background-image: radial-gradient(var(--dot-color) 1px, transparent 1px);
   background-size: 22px 22px;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
   font-variant-numeric: tabular-nums;
+  transition: background-color 200ms var(--ease), color 200ms var(--ease);
 }
 
 img, svg {
@@ -87,7 +88,7 @@ main {
   top: 0;
   z-index: 40;
   height: var(--nav-h);
-  background: rgba(242, 242, 239, 0.94);
+  background: var(--header-bg);
   backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--line);
 }
@@ -115,10 +116,10 @@ main {
   border: 1px solid var(--accent);
   background: var(--accent-soft);
   color: var(--accent);
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
   font-weight: 600;
-  letter-spacing: 0.02em;
+  letter-spacing: 0.01em;
   text-decoration: none;
   transition: background var(--t-fast) var(--ease), color var(--t-fast) var(--ease);
 }
@@ -127,6 +128,41 @@ main {
   background: var(--accent);
   color: #fff;
   text-decoration: none;
+}
+
+/* ---------- Minimal Icon-Only Dark Mode Toggle ---------- */
+.theme-toggle {
+  width: 34px;
+  height: 34px;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink-soft);
+  display: inline-grid;
+  place-items: center;
+  padding: 0;
+  transition:
+    background var(--t-fast) var(--ease),
+    border-color var(--t-fast) var(--ease),
+    color var(--t-fast) var(--ease);
+}
+
+.theme-toggle:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.theme-toggle .icon-sun {
+  display: none;
+}
+
+[data-theme="dark"] .theme-toggle .icon-moon {
+  display: none;
+}
+
+[data-theme="dark"] .theme-toggle .icon-sun {
+  display: block;
 }
 
 .brand-title {
@@ -203,6 +239,27 @@ main {
 
 .btn-accent:hover {
   background: var(--accent-hover);
+}
+
+[data-theme="dark"] .btn-primary {
+  background: var(--ink);
+  color: #151414;
+}
+
+[data-theme="dark"] .btn-primary:hover {
+  background: #ffffff;
+}
+
+[data-theme="dark"] .btn-accent,
+[data-theme="dark"] .home-btn:hover,
+[data-theme="dark"] .filter-pill.is-active,
+[data-theme="dark"] .quiz-opt.is-selected .quiz-opt-letter {
+  color: #151414;
+}
+
+[data-theme="dark"] .toast {
+  background: var(--ink);
+  color: #151414;
 }
 
 .btn-secondary {
@@ -313,10 +370,10 @@ main {
   align-items: center;
   gap: 8px;
   margin-bottom: var(--sp-2);
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 0.78rem;
-  font-weight: 500;
-  letter-spacing: 0.04em;
+  font-weight: 600;
+  letter-spacing: 0.05em;
   color: var(--course-accent);
   text-transform: uppercase;
 }
@@ -575,7 +632,7 @@ main {
   margin-top: auto;
   font-size: var(--text-xs);
   color: var(--muted);
-  background: rgba(242, 242, 239, 0.92);
+  background: var(--footer-bg);
 }
 
 .footer-row {

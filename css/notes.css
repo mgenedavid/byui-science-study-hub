@@ -82,7 +82,7 @@
 }
 
 .note-row:hover {
-  background: #fcfbf9;
+  background: var(--note-hover);
 }
 
 .note-row-main {
@@ -96,14 +96,14 @@
 .pdf-badge {
   width: 38px;
   height: 38px;
-  border-radius: 8px;
+  border-radius: 6px;
   background: var(--course-soft, var(--surface-alt));
   color: var(--course-accent, var(--ink));
   display: grid;
   place-items: center;
-  font-family: var(--font-mono);
-  font-size: 0.65rem;
-  font-weight: 600;
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  font-weight: 700;
   letter-spacing: 0.04em;
   flex-shrink: 0;
 }

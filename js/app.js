@@ -11,8 +11,30 @@ import { mountFlashcards } from './components/flashcards.js';
 import { mountQuiz } from './components/quizEngine.js';
 
 const appEl = document.getElementById('app');
-const headerRightEl = document.getElementById('headerRight');
 const toastEl = document.getElementById('toast');
+const themeToggleEl = document.getElementById('themeToggle');
+
+function syncThemeButton() {
+  if (!themeToggleEl) return;
+  const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+  themeToggleEl.setAttribute('aria-pressed', String(isDark));
+  themeToggleEl.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+  themeToggleEl.setAttribute('title', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+}
+
+themeToggleEl?.addEventListener('click', () => {
+  const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+  if (isDark) {
+    document.documentElement.removeAttribute('data-theme');
+    try { localStorage.setItem('margin-notes-theme', 'light'); } catch (e) {}
+  } else {
+    document.documentElement.setAttribute('data-theme', 'dark');
+    try { localStorage.setItem('margin-notes-theme', 'dark'); } catch (e) {}
+  }
+  syncThemeButton();
+});
+
+syncThemeButton();
 
 let toastTimer = null;
 
@@ -46,7 +68,6 @@ function renderStudyCard(c) {
 
 function renderHome() {
   document.title = 'Margin Notes';
-  headerRightEl.innerHTML = '';
 
   const topCourses = COURSES.slice(0, 2);
   const bottomCourses = COURSES.slice(2);
@@ -74,7 +95,6 @@ function renderHome() {
 
 function renderCourse(course, requestedTab) {
   document.title = `${course.code} — Margin Notes`;
-  headerRightEl.innerHTML = '';
 
   const validTabs = course.tabs.map((t) => t.id);
   const activeTab = validTabs.includes(requestedTab) ? requestedTab : course.defaultTab;

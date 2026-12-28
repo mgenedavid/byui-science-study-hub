@@ -1,29 +1,34 @@
 /* ==========================================================================
-   Science Study Hub — Muted Warm Pastel Palette
-   Soft dusty blush, linen sand, clay taupe, and muted terracotta accent.
-   Zero green, zero blue. Single cohesive family across all 5 courses.
-   IBM Plex Sans + IBM Plex Mono, flat crisp hairline borders.
+   Margin Notes — Light & Dark Design Tokens
+   Clean off-white/gray paper canvas (or soft warm charcoal in dark mode),
+   single muted terracotta accent, soft pastel sage for Got It / Correct.
+   IBM Plex Sans everywhere for clean labels; IBM Plex Mono for math/keys.
    ========================================================================== */
 
 :root {
-  /* Clean off-white/gray base with a single soft muted terracotta accent */
-  --bg:           #f2f2ef;   /* Clean off-white/gray canvas */
-  --surface:      #ffffff;   /* Crisp white card surface */
-  --surface-alt:  #e9e8e4;   /* Soft light-gray surface */
-  --ink:          #1f1e20;   /* Deep charcoal ink */
-  --ink-soft:     #494649;   /* Soft dark-gray reading text */
-  --muted:        #696467;   /* Muted gray captions (5.7:1 on white) */
+  /* Light mode (default) */
+  --bg:           #f2f2ef;
+  --dot-color:    rgba(31, 30, 32, 0.11);
+  --header-bg:    rgba(242, 242, 239, 0.94);
+  --footer-bg:    rgba(242, 242, 239, 0.92);
+  --surface:      #ffffff;
+  --surface-alt:  #e9e8e4;
+  --note-hover:   #faf9f7;
+  --fc-back-bg:   #fbf6f3;
+  --ink:          #1f1e20;
+  --ink-soft:     #494649;
+  --muted:        #696467;
   --subtle:       #7f7a7d;
-  --line:         #d6d5d0;   /* Crisp light-gray border */
+  --line:         #d6d5d0;
   --line-strong:  #b8b6b0;
 
-  /* Single restrained pastel-leaning accent (no green, no blue) */
+  /* Single restrained muted terracotta accent */
   --accent:       #8a4c44;
   --accent-hover: #733c35;
   --accent-soft:  #f2e5e1;
   --accent-line:  #d1b5ae;
 
-  /* Course aliases kept unified in the same pastel family */
+  /* Course aliases kept unified */
   --bio-accent:     var(--accent);
   --bio-soft:       var(--accent-soft);
   --bio-line:       var(--accent-line);
@@ -45,19 +50,23 @@
   --biochem-line:   var(--accent-line);
 
   /* Semantic feedback — soft pastel sage green for Got It / Correct */
-  --green-700: #2e5e46;
-  --green-100: #e2eee7;
-  --green-200: #b8d3c3;
+  --green-700:     #2e5e46;
+  --green-100:     #e2eee7;
+  --green-200:     #b8d3c3;
+  --got-hover:     #d1e4d9;
+  --review-right:  #f2f7f4;
 
-  --amber-800: #7c5222;      /* Soft muted honey-oat for Still Learning */
-  --amber-100: #f7ecdc;
-  --amber-200: #dfc6a2;
+  --amber-800:     #7c5222;
+  --amber-100:     #f7ecdc;
+  --amber-200:     #dfc6a2;
+  --still-hover:   #eedec7;
 
-  --red-700:   #8f323a;      /* Muted dusty berry-rose for Wrong */
-  --red-100:   #f8e2e4;
-  --red-200:   #dfb7bc;
+  --red-700:       #8f323a;
+  --red-100:       #f8e2e4;
+  --red-200:       #dfb7bc;
+  --review-wrong:  #fdf6f6;
 
-  /* Typography — grounded, clean, non-AI-template pairing */
+  /* Typography */
   --font-serif: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
   --font-sans:  'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
   --font-mono:  'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -90,11 +99,11 @@
   --r-xl:   10px;
   --r-pill: 4px;
 
-  /* Flat design — crisp hairline borders instead of fuzzy shadows */
+  /* Flat design */
   --shadow-xs: none;
   --shadow-sm: none;
-  --shadow-md: 0 2px 6px rgba(44, 33, 35, 0.08);
-  --shadow-lg: 0 12px 32px rgba(44, 33, 35, 0.18);
+  --shadow-md: 0 2px 6px rgba(24, 24, 27, 0.1);
+  --shadow-lg: 0 12px 32px rgba(24, 24, 27, 0.22);
 
   /* Layout */
   --nav-h: 60px;
@@ -105,4 +114,46 @@
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --t-fast: 130ms;
   --t-base: 210ms;
+}
+
+/* ---------- Dark Mode (soft warm charcoal + muted terracotta) ---------- */
+[data-theme="dark"] {
+  --bg:           #151414;
+  --dot-color:    rgba(255, 255, 255, 0.08);
+  --header-bg:    rgba(21, 20, 20, 0.92);
+  --footer-bg:    rgba(21, 20, 20, 0.92);
+  --surface:      #1e1c1c;
+  --surface-alt:  #292626;
+  --note-hover:   #242121;
+  --fc-back-bg:   #232020;
+  --ink:          #efeae7;
+  --ink-soft:     #c8c0bb;
+  --muted:        #9c938d;
+  --subtle:       #7f7671;
+  --line:         #34302f;
+  --line-strong:  #4c4645;
+
+  --accent:       #c98277;
+  --accent-hover: #d8968c;
+  --accent-soft:  rgba(201, 130, 119, 0.14);
+  --accent-line:  rgba(201, 130, 119, 0.38);
+
+  --green-700:     #9fd0b4;
+  --green-100:     rgba(159, 208, 180, 0.14);
+  --green-200:     rgba(159, 208, 180, 0.34);
+  --got-hover:     rgba(159, 208, 180, 0.22);
+  --review-right:  rgba(159, 208, 180, 0.08);
+
+  --amber-800:     #e2b87e;
+  --amber-100:     rgba(226, 184, 126, 0.14);
+  --amber-200:     rgba(226, 184, 126, 0.34);
+  --still-hover:   rgba(226, 184, 126, 0.22);
+
+  --red-700:       #e3939a;
+  --red-100:       rgba(227, 147, 154, 0.14);
+  --red-200:       rgba(227, 147, 154, 0.34);
+  --review-wrong:  rgba(227, 147, 154, 0.08);
+
+  --shadow-md: 0 2px 8px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 18px 42px rgba(0, 0, 0, 0.6);
 }

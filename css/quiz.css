@@ -35,10 +35,10 @@
 
 .config-group label {
   display: block;
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  font-weight: 500;
-  letter-spacing: 0.06em;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
   color: var(--muted);
   margin-bottom: var(--sp-2);
@@ -357,12 +357,12 @@
 
 .review-item.is-right {
   border-color: var(--green-200);
-  background: #f2f7f4;
+  background: var(--review-right);
 }
 
 .review-item.is-wrong {
   border-color: var(--red-200);
-  background: #fdf6f6;
+  background: var(--review-wrong);
 }
 
 @media (max-width: 680px) {
