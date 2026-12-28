@@ -1,6 +1,6 @@
-# Science Study Hub
+# Margin Notes
 
-A free, open-access static study website for BYU-Idaho science students covering **CHEM 352**, **CHEM 106**, **CHEM 481**, **BIO 181**, and **BIO 460**.
+Free notes, flashcards, and practice for BYU-Idaho BIO and CHEM classes (**CHEM 352**, **CHEM 106**, **CHEM 481**, **BIO 181**, and **BIO 460**).
 
 ## What's Inside
 - **CHEM 352 (Organic Chemistry II):** Reaction flashcards only (24 starter cards with reverse mode, shuffle, mastery queue, and browse-all table).

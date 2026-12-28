@@ -24,19 +24,6 @@ function showToast(msg) {
   toastTimer = setTimeout(() => toastEl.classList.remove('is-visible'), 2400);
 }
 
-function getCourseMeta(course) {
-  if (course.id === 'chem-352') return `${CHEM352_CARDS.length} cards`;
-  if (course.id === 'chem-106') return `${CHEM106_QUESTIONS.length} questions`;
-  const ready = course.notes.filter((n) => n.ready);
-  if (ready.length) {
-    const hasVideo = ready.some((n) => n.youtubeUrl);
-    return `${ready.length} ${hasVideo ? 'items' : 'PDFs'} live`;
-  }
-  if (course.id === 'bio-460') return `${course.categories.length - 1} units`;
-  if (course.id === 'chem-481') return 'Notes soon';
-  return `${course.notes.length} PDFs`;
-}
-
 function renderStudyCard(c) {
   const art = c.image || `assets/cards/${c.id}.jpg`;
   return `
@@ -51,7 +38,6 @@ function renderStudyCard(c) {
         <div class="card-sub">${c.summary}</div>
       </div>
       <div class="card-foot">
-        <span class="card-meta">${getCourseMeta(c)}</span>
         <span class="card-arrow" aria-hidden="true">&rarr;</span>
       </div>
     </a>
@@ -59,7 +45,7 @@ function renderStudyCard(c) {
 }
 
 function renderHome() {
-  document.title = 'Science Study Hub';
+  document.title = 'Margin Notes';
   headerRightEl.innerHTML = '';
 
   const topCourses = COURSES.slice(0, 2);
@@ -69,8 +55,8 @@ function renderHome() {
     <div class="view-enter home-wrap">
       <div class="container">
         <section class="home-intro">
-          <h1>Science Study Hub</h1>
-          <p>Free notes, flashcards, and practice questions for BIO and CHEM classes.</p>
+          <h1>Margin Notes</h1>
+          <p>Free notes, flashcards, and practice for BYU-Idaho BIO and CHEM classes.</p>
         </section>
 
         <nav aria-label="Courses">
@@ -87,8 +73,8 @@ function renderHome() {
 }
 
 function renderCourse(course, requestedTab) {
-  document.title = `${course.code} — Science Study Hub`;
-  headerRightEl.innerHTML = `<a href="#home" class="header-back">&larr; All courses</a>`;
+  document.title = `${course.code} — Margin Notes`;
+  headerRightEl.innerHTML = '';
 
   const validTabs = course.tabs.map((t) => t.id);
   const activeTab = validTabs.includes(requestedTab) ? requestedTab : course.defaultTab;

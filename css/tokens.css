@@ -44,10 +44,10 @@
   --biochem-soft:   var(--accent-soft);
   --biochem-line:   var(--accent-line);
 
-  /* Semantic feedback — staying warm (no green, no blue) */
-  --green-700: #4a3337;      /* Deep warm plum-espresso for Correct / Got It */
-  --green-100: #efe5e3;
-  --green-200: #ccb7b4;
+  /* Semantic feedback — soft pastel sage green for Got It / Correct */
+  --green-700: #2e5e46;
+  --green-100: #e2eee7;
+  --green-200: #b8d3c3;
 
   --amber-800: #7c5222;      /* Soft muted honey-oat for Still Learning */
   --amber-100: #f7ecdc;

@@ -20,7 +20,9 @@ body {
   font-size: var(--text-base);
   line-height: 1.55;
   color: var(--ink);
-  background: var(--bg);
+  background-color: var(--bg);
+  background-image: radial-gradient(rgba(31, 30, 32, 0.11) 1px, transparent 1px);
+  background-size: 22px 22px;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
@@ -98,37 +100,47 @@ main {
   gap: var(--sp-4);
 }
 
-.brand {
+.header-left {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  color: var(--ink);
-  text-decoration: none;
+  gap: 12px;
 }
 
-.brand:hover {
+.home-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5px 12px;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
   text-decoration: none;
+  transition: background var(--t-fast) var(--ease), color var(--t-fast) var(--ease);
 }
 
-.brand-mark {
-  width: 28px;
-  height: 28px;
-  border-radius: 5px;
+.home-btn:hover {
   background: var(--accent);
   color: #fff;
-  display: grid;
-  place-items: center;
-  font-family: var(--font-sans);
-  font-weight: 700;
-  font-size: 0.9rem;
+  text-decoration: none;
 }
 
 .brand-title {
   font-family: var(--font-sans);
   font-weight: 600;
-  font-size: 1rem;
+  font-size: 0.98rem;
   letter-spacing: -0.015em;
   color: var(--ink);
+  text-decoration: none;
+}
+
+.brand-title:hover {
+  color: var(--accent);
+  text-decoration: none;
 }
 
 .header-back {
