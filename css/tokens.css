@@ -1,68 +1,74 @@
 /* ==========================================================================
-   BYUI Science Study Hub — Minimal Academic Design Tokens
-   Warm paper canvas, crisp charcoal ink, Newsreader + Figtree + IBM Plex Mono.
+   Science Study Hub — Monochrome Paper & Graphite Design Tokens
+   Single cohesive neutral palette matching the background and 3D artwork.
+   IBM Plex Sans + IBM Plex Mono, flat crisp hairline borders.
    ========================================================================== */
 
 :root {
-  /* Warm paper & ink neutrals */
-  --bg:           #f7f6f2;
+  /* Single unified neutral palette */
+  --bg:           #f2f2ef;
   --surface:      #ffffff;
-  --surface-alt:  #f1efe9;
-  --ink:          #17181c;
-  --ink-soft:     #454952;
-  --muted:        #656973;
-  --subtle:       #7c808a;
-  --line:         #e3e0d8;
-  --line-strong:  #cfc9bd;
+  --surface-alt:  #e9e8e4;
+  --ink:          #18181b;
+  --ink-soft:     #3f3f46;
+  --muted:        #63636b;
+  --subtle:       #76767f;
+  --line:         #d5d4cf;
+  --line-strong:  #b8b6af;
 
-  /* Restrained subject accents (used subtly — dots, active tab, buttons) */
-  --bio-accent:     #1b6347;
-  --bio-soft:       #e9f3ee;
-  --bio-line:       #c0dccd;
+  /* Unified accent across ALL 5 courses (same palette as background/ink) */
+  --accent:       #18181b;
+  --accent-soft:  #e9e8e4;
+  --accent-line:  #a3a29b;
 
-  --genchem-accent: #1f4e8c;
-  --genchem-soft:   #ebf1f9;
-  --genchem-line:   #c4d5ec;
+  /* Course aliases kept unified — no rainbow per-class colors */
+  --bio-accent:     var(--accent);
+  --bio-soft:       var(--accent-soft);
+  --bio-line:       var(--accent-line);
 
-  --ochem-accent:   #9a4618;
-  --ochem-soft:     #faefe8;
-  --ochem-line:     #ebd0bf;
+  --genchem-accent: var(--accent);
+  --genchem-soft:   var(--accent-soft);
+  --genchem-line:   var(--accent-line);
 
-  --anat-accent:    #872c38;
-  --anat-soft:      #f8eced;
-  --anat-line:      #e5c6ca;
+  --ochem-accent:   var(--accent);
+  --ochem-soft:     var(--accent-soft);
+  --ochem-line:     var(--accent-line);
 
-  --biochem-accent: #1e5c63;
-  --biochem-soft:   #e8f3f4;
-  --biochem-line:   #b9d8db;
+  --anat-accent:    var(--accent);
+  --anat-soft:      var(--accent-soft);
+  --anat-line:      var(--accent-line);
 
-  /* Semantic feedback */
-  --green-700: #1b6347;
-  --green-100: #e9f3ee;
-  --green-200: #b8dbc8;
+  --biochem-accent: var(--accent);
+  --biochem-soft:   var(--accent-soft);
+  --biochem-line:   var(--accent-line);
 
-  --amber-800: #8a4d0e;
-  --amber-100: #fbf2e4;
-  --amber-200: #edd4ad;
+  /* Semantic feedback ONLY (used strictly for right/wrong/recall states) */
+  --green-700: #1f5f43;
+  --green-100: #ebf3ee;
+  --green-200: #bed6c8;
 
-  --red-700:   #9f242f;
-  --red-100:   #fbedee;
-  --red-200:   #ecc4c7;
+  --amber-800: #7a4b12;
+  --amber-100: #f6efe4;
+  --amber-200: #e2cfa9;
 
-  /* Distinctive editorial pairing (Newsreader + Figtree + IBM Plex Mono) */
-  --font-serif: 'Newsreader', Georgia, 'Times New Roman', serif;
-  --font-sans:  'Figtree', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  --red-700:   #8f242c;
+  --red-100:   #f8eced;
+  --red-200:   #e3c2c5;
+
+  /* Typography — grounded, clean, non-AI-template pairing */
+  --font-serif: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  --font-sans:  'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
   --font-mono:  'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
   /* Type scale */
   --text-xs:   0.75rem;
   --text-sm:   0.875rem;
-  --text-base: 0.985rem;
-  --text-md:   1.0625rem;
-  --text-lg:   1.2rem;
-  --text-xl:   1.4rem;
-  --text-2xl:  clamp(1.65rem, 2.5vw, 2.15rem);
-  --text-3xl:  clamp(2rem, 3.6vw, 2.85rem);
+  --text-base: 0.96rem;
+  --text-md:   1.04rem;
+  --text-lg:   1.16rem;
+  --text-xl:   1.34rem;
+  --text-2xl:  clamp(1.5rem, 2.4vw, 1.95rem);
+  --text-3xl:  clamp(1.85rem, 3.2vw, 2.45rem);
 
   /* Spacing */
   --sp-1: 4px;
@@ -72,29 +78,29 @@
   --sp-5: 20px;
   --sp-6: 24px;
   --sp-7: 32px;
-  --sp-8: 48px;
-  --sp-9: 68px;
+  --sp-8: 44px;
+  --sp-9: 64px;
 
-  /* Radii */
-  --r-sm:   8px;
-  --r-md:   12px;
-  --r-lg:   16px;
-  --r-xl:   20px;
-  --r-pill: 999px;
+  /* Sharper, flatter radii */
+  --r-sm:   4px;
+  --r-md:   6px;
+  --r-lg:   8px;
+  --r-xl:   10px;
+  --r-pill: 4px;
 
-  /* Subtle elevation */
-  --shadow-xs: 0 1px 2px rgba(23, 24, 28, 0.04);
-  --shadow-sm: 0 4px 16px rgba(23, 24, 28, 0.05);
-  --shadow-md: 0 12px 30px rgba(23, 24, 28, 0.08);
-  --shadow-lg: 0 22px 52px rgba(23, 24, 28, 0.14);
+  /* Flat design — no fuzzy SaaS drop shadows */
+  --shadow-xs: none;
+  --shadow-sm: none;
+  --shadow-md: 0 2px 6px rgba(24, 24, 27, 0.08);
+  --shadow-lg: 0 12px 32px rgba(24, 24, 27, 0.18);
 
   /* Layout */
-  --nav-h: 64px;
+  --nav-h: 60px;
   --max-w: 1000px;
-  --max-w-narrow: 800px;
+  --max-w-narrow: 780px;
 
   /* Motion */
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
-  --t-fast: 140ms;
-  --t-base: 220ms;
+  --t-fast: 130ms;
+  --t-base: 210ms;
 }

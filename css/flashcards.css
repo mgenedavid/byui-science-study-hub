@@ -18,9 +18,6 @@
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--r-md);
-  box-shadow:
-    0 1px 2px rgba(23, 24, 28, 0.04),
-    0 8px 22px -14px rgba(23, 24, 28, 0.09);
   flex-wrap: wrap;
 }
 
@@ -34,14 +31,15 @@
 .anki-badge {
   width: 42px;
   height: 42px;
-  border-radius: 10px;
-  background: var(--ochem-soft);
-  color: var(--ochem-accent);
+  border-radius: var(--r-sm);
+  background: var(--surface-alt);
+  border: 1px solid var(--line);
+  color: var(--ink);
   display: grid;
   place-items: center;
   font-family: var(--font-mono);
   font-size: 0.68rem;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0.04em;
   flex-shrink: 0;
 }
@@ -74,13 +72,12 @@
   display: flex;
   flex-direction: column;
   gap: 12px;
-  box-shadow: 0 1px 2px rgba(23, 24, 28, 0.03);
-  transition: border-color var(--t-fast) var(--ease), box-shadow var(--t-fast) var(--ease);
+  transition: border-color var(--t-fast) var(--ease);
 }
 
 .unit-card.is-active {
-  border-color: var(--ochem-accent);
-  box-shadow: 0 0 0 1px var(--ochem-accent), 0 8px 20px -12px rgba(154, 70, 24, 0.28);
+  border-color: var(--ink);
+  background: var(--surface);
 }
 
 .unit-card-head {
@@ -198,23 +195,22 @@
 .fc-stage::after {
   content: '';
   position: absolute;
-  left: 14px;
-  right: 14px;
+  left: 12px;
+  right: 12px;
   bottom: 5px;
-  height: 36px;
+  height: 34px;
   border-radius: 0 0 var(--r-xl) var(--r-xl);
   background: var(--surface);
   border: 1px solid var(--line);
-  box-shadow: 0 6px 16px -8px rgba(23, 24, 28, 0.14);
   z-index: 0;
   pointer-events: none;
 }
 
 .fc-stage::after {
-  left: 28px;
-  right: 28px;
+  left: 24px;
+  right: 24px;
   bottom: 0;
-  background: #f5f2eb;
+  background: var(--surface-alt);
   z-index: -1;
 }
 
@@ -241,7 +237,6 @@
   border: 1px solid var(--line);
   border-radius: var(--r-xl);
   padding: var(--sp-6) var(--sp-7);
-  box-shadow: var(--shadow-sm);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -249,8 +244,8 @@
 
 .fc-face-back {
   transform: rotateY(180deg);
-  background: #fffdfb;
-  border-color: var(--ochem-line);
+  background: #fafafa;
+  border-color: var(--ink);
 }
 
 .fc-face-header {

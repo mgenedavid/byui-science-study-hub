@@ -37,19 +37,14 @@ function getCourseMeta(course) {
   return `${course.notes.length} PDFs`;
 }
 
-function renderStudyCard(c, idx) {
-  const num = String(idx + 1).padStart(2, '0');
+function renderStudyCard(c) {
   const art = c.image || `assets/cards/${c.id}.jpg`;
   return `
-    <a href="#${c.id}" class="study-card" data-accent="${c.accent}">
+    <a href="#${c.id}" class="study-card">
       <span class="card-art" style="background-image:url('${art}')" aria-hidden="true"></span>
       <span class="card-scrim" aria-hidden="true"></span>
       <div class="card-top">
-        <span class="card-badge">
-          <span class="subject-dot" aria-hidden="true"></span>
-          ${c.code}
-        </span>
-        <span class="card-index">${num}</span>
+        <span class="card-code">${c.code}</span>
       </div>
       <div class="card-body">
         <div class="card-title">${c.title}</div>
@@ -67,12 +62,6 @@ function renderHome() {
   document.title = 'Science Study Hub';
   headerRightEl.innerHTML = '';
 
-  const totalQuestions = CHEM106_QUESTIONS.length;
-  const totalLivePdfs = COURSES.reduce(
-    (sum, c) => sum + c.notes.filter((n) => n.ready).length,
-    0
-  );
-
   const topCourses = COURSES.slice(0, 2);
   const bottomCourses = COURSES.slice(2);
 
@@ -80,25 +69,16 @@ function renderHome() {
     <div class="view-enter home-wrap">
       <div class="container">
         <section class="home-intro">
-          <h1>Study tools for your <em>classes.</em></h1>
-          <p>Pick a course for free notes, flashcards, and practice questions.</p>
-          <div class="home-stats" aria-label="Library totals">
-            <span>${COURSES.length} classes</span>
-            <span class="sep">&middot;</span>
-            <span>${CHEM352_CARDS.length} flashcards</span>
-            <span class="sep">&middot;</span>
-            <span>${totalQuestions} questions</span>
-            <span class="sep">&middot;</span>
-            <span>${totalLivePdfs} PDFs live</span>
-          </div>
+          <h1>Science Study Hub</h1>
+          <p>Free notes, flashcards, and practice questions for BIO and CHEM classes.</p>
         </section>
 
         <nav aria-label="Courses">
           <div class="course-grid-top">
-            ${topCourses.map((c, i) => renderStudyCard(c, i)).join('')}
+            ${topCourses.map((c) => renderStudyCard(c)).join('')}
           </div>
           <div class="course-grid-bottom">
-            ${bottomCourses.map((c, i) => renderStudyCard(c, i + 2)).join('')}
+            ${bottomCourses.map((c) => renderStudyCard(c)).join('')}
           </div>
         </nav>
       </div>
@@ -125,7 +105,6 @@ function renderCourse(course, requestedTab) {
       <section class="course-hero">
         <div class="container">
           <div class="course-code-row">
-            <span class="subject-dot" aria-hidden="true"></span>
             <span>${course.code}</span>
           </div>
           <h1>${course.title}</h1>
