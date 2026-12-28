@@ -6,22 +6,22 @@
    ========================================================================== */
 
 :root {
-  /* Unified soft warm pastel palette (linen / dusty blush / clay / espresso) */
-  --bg:           #f6efe9;   /* Soft warm blush-linen canvas */
-  --surface:      #fffcfa;   /* Clean warm ivory card surface */
-  --surface-alt:  #ede1d9;   /* Muted dusty sand-blush surface */
-  --ink:          #2c2123;   /* Warm deep espresso-charcoal ink */
-  --ink-soft:     #544245;   /* Muted cocoa reading text */
-  --muted:        #735d60;   /* Soft dusty plum-gray captions (5.4:1 on white) */
-  --subtle:       #887174;
-  --line:         #d9c8be;   /* Crisp warm clay border */
-  --line-strong:  #bda79c;
+  /* Clean off-white/gray base with a single soft muted terracotta accent */
+  --bg:           #f2f2ef;   /* Clean off-white/gray canvas */
+  --surface:      #ffffff;   /* Crisp white card surface */
+  --surface-alt:  #e9e8e4;   /* Soft light-gray surface */
+  --ink:          #1f1e20;   /* Deep charcoal ink */
+  --ink-soft:     #494649;   /* Soft dark-gray reading text */
+  --muted:        #696467;   /* Muted gray captions (5.7:1 on white) */
+  --subtle:       #7f7a7d;
+  --line:         #d6d5d0;   /* Crisp light-gray border */
+  --line-strong:  #b8b6b0;
 
-  /* Single restrained accent across ALL 5 courses (muted dusty terracotta) */
-  --accent:       #8a4c44;   /* 5.9:1 with white text */
+  /* Single restrained pastel-leaning accent (no green, no blue) */
+  --accent:       #8a4c44;
   --accent-hover: #733c35;
-  --accent-soft:  #f2e2dc;   /* Soft muted blush-clay tint */
-  --accent-line:  #cfaea4;
+  --accent-soft:  #f2e5e1;
+  --accent-line:  #d1b5ae;
 
   /* Course aliases kept unified in the same pastel family */
   --bio-accent:     var(--accent);
