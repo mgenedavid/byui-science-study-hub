@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Science Study Hub — Minimal Router & Views
+   Margin Notes — Minimal Router & Views
    One clean click per class. Short, direct copy everywhere.
    ========================================================================== */
 
