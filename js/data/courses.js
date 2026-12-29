@@ -156,24 +156,16 @@ export const COURSES = [
     tabs: [
       { id: 'notes', label: 'Notes & Videos' },
     ],
-    categories: [
-      'All',
-      'Introduction',
-      'Back Region',
-      'Upper Extremity',
-      'Lower Extremity',
-      'Thoracic Region',
-      'Abdominal Region',
-      'Pelvic Region',
-    ],
+    categories: ['All'],
     notes: [
       {
         id: 'b460-intro-notes',
         title: 'Introduction Notes',
-        meta: 'PDF notes',
+        meta: 'PDF · 12 MB',
+        size: '12 MB',
         category: 'Introduction',
-        file: 'assets/notes/bio-460/introduction-notes.pdf',
-        ready: false,
+        externalUrl: 'https://drive.google.com/file/d/1ZoiSWORMoxRWSL9LlNZ7eCjwshKdsuQY/view?usp=sharing',
+        ready: true,
       },
       {
         id: 'b460-back-notes',

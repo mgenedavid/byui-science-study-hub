@@ -3,7 +3,7 @@
    One clean click per class. Short, direct copy everywhere.
    ========================================================================== */
 
-import { COURSES, COURSE_MAP } from './data/courses.js?v=8';
+import { COURSES, COURSE_MAP } from './data/courses.js?v=9';
 import { CHEM352_ANKI, CHEM352_UNITS, CHEM352_DECKS, CHEM352_CARDS } from './data/chem352-cards.js';
 import { CHEM106_TOPICS, CHEM106_QUESTIONS } from './data/chem106-quiz.js';
 import { mountNotesVault } from './components/notesVault.js';
