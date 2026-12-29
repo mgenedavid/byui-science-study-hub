@@ -20,6 +20,33 @@ export const COURSES = [
       { id: 'notes', label: 'Study Guides & Notes' },
     ],
     categories: ['All', 'Ecology', 'Genetics', 'Evolution'],
+    studyTips: {
+      title: 'Study Tips & How to Use These Notes',
+      items: [
+        {
+          lead: 'Exams are cumulative and weigh heavily.',
+          text: 'BIO 181 has 4 cumulative exams that make up a big portion of your grade, so reviewing past units as you go will save you a lot of stress later in the semester.',
+        },
+        {
+          lead: 'How the 4 units are split up.',
+          text: '',
+          subitems: [
+            'Unit 1: First half of Ecology',
+            'Unit 2: Second half of Ecology + first half of Genetics',
+            'Unit 3: Second half of Genetics <em>(usually considered the hardest unit)</em>',
+            'Unit 4: All of Evolution',
+          ],
+        },
+        {
+          lead: 'Why there are no Evolution notes.',
+          text: 'I don\u2019t have full notes for the Evolution module (Unit 4), but it\u2019s generally the easiest unit of the class. I\u2019ll focus on sharing practice questions for the topics students usually find hardest instead.',
+        },
+        {
+          lead: 'About the \u201coutdated\u201d study guides.',
+          text: 'The 3 study guides attached here come from an older 3-unit outline of the class (Ecology, Genetics, and Evolution). Even though they\u2019re divided differently, they\u2019re the same study guides found on Canvas\u2014if you genuinely know every bullet point on them, you\u2019ll be set up for 100% on the exams.',
+        },
+      ],
+    },
     notes: [
       {
         id: 'b181-ecology-guide',
@@ -244,10 +271,6 @@ export const COURSES = [
         {
           lead: 'Don\u2019t forget about the written portion of the exams.',
           text: 'At the end of each unit\u2019s PDF, I\u2019ve included summaries of the research papers you\u2019ll need to know for the written section. Hopefully, these will save you some time while preparing for your exams.',
-        },
-        {
-          lead: 'Practice with AI.',
-          text: 'I recommend uploading a unit PDF to an AI tool (like ChatGPT or Gemini) and asking it to generate practice questions based on the green highlights—it\u2019s a quick way to quiz yourself before exams.',
         },
       ],
     },

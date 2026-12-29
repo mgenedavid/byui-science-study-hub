@@ -3,7 +3,7 @@
    One clean click per class. Short, direct copy everywhere.
    ========================================================================== */
 
-import { COURSES, COURSE_MAP } from './data/courses.js?v=7';
+import { COURSES, COURSE_MAP } from './data/courses.js?v=8';
 import { CHEM352_ANKI, CHEM352_UNITS, CHEM352_DECKS, CHEM352_CARDS } from './data/chem352-cards.js';
 import { CHEM106_TOPICS, CHEM106_QUESTIONS } from './data/chem106-quiz.js';
 import { mountNotesVault } from './components/notesVault.js';
@@ -96,16 +96,6 @@ function renderHome() {
 function renderCourse(course, requestedTab) {
   document.title = `${course.code} — Margin Notes`;
 
-  const validTabs = course.tabs.map((t) => t.id);
-  const activeTab = validTabs.includes(requestedTab) ? requestedTab : course.defaultTab;
-
-  function getTabCount(tabId) {
-    if (tabId === 'notes') return course.notes.length;
-    if (tabId === 'flashcards') return CHEM352_CARDS.length;
-    if (tabId === 'quiz' && course.id === 'chem-106') return CHEM106_QUESTIONS.length;
-    return '';
-  }
-
   appEl.innerHTML = `
     <div class="view-enter" data-accent="${course.accent}">
       <section class="course-hero">
@@ -115,25 +105,6 @@ function renderCourse(course, requestedTab) {
           </div>
           <h1>${course.title}</h1>
           <p class="course-hero-desc">${course.description}</p>
-
-          <div class="course-tabs" role="tablist" aria-label="${course.code} sections">
-            ${course.tabs
-              .map(
-                (t) => `
-              <button
-                type="button"
-                role="tab"
-                aria-selected="${t.id === activeTab}"
-                class="course-tab ${t.id === activeTab ? 'is-active' : ''}"
-                data-tab="${t.id}"
-              >
-                ${t.label}
-                <span class="tab-count">${getTabCount(t.id)}</span>
-              </button>
-            `
-              )
-              .join('')}
-          </div>
         </div>
       </section>
 
@@ -147,7 +118,11 @@ function renderCourse(course, requestedTab) {
               <ul class="course-tips-list">
                 ${course.studyTips.items
                   .map(
-                    (item) => `<li><strong>${item.lead}</strong> ${item.text}</li>`
+                    (item) => `<li><strong>${item.lead}</strong>${item.text ? ` ${item.text}` : ''}${
+                      item.subitems?.length
+                        ? `<ul class="course-tips-sublist">${item.subitems.map((sub) => `<li>${sub}</li>`).join('')}</ul>`
+                        : ''
+                    }</li>`
                   )
                   .join('')}
               </ul>
@@ -156,26 +131,28 @@ function renderCourse(course, requestedTab) {
               : ''
           }
           <div id="courseTabMount"></div>
+          ${
+            course.id === 'chem-106'
+              ? `
+            <div class="course-section-divider" id="courseNotesSection">
+              <h2 class="course-section-heading">Notes</h2>
+              <div id="courseNotesMount"></div>
+            </div>
+          `
+              : ''
+          }
         </div>
       </section>
     </div>
   `;
 
-  appEl.querySelectorAll('[data-tab]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      window.location.hash = `#${course.id}/${btn.getAttribute('data-tab')}`;
-    });
-  });
-
   const mountEl = appEl.querySelector('#courseTabMount');
-  if (activeTab === 'notes') {
-    mountNotesVault(mountEl, course);
-  } else if (activeTab === 'flashcards' && course.id === 'chem-352') {
+  if (course.id === 'chem-352') {
     mountFlashcards(mountEl, CHEM352_DECKS, CHEM352_CARDS, showToast, {
       anki: CHEM352_ANKI,
       units: CHEM352_UNITS,
     });
-  } else if (activeTab === 'quiz' && course.id === 'chem-106') {
+  } else if (course.id === 'chem-106') {
     mountQuiz(mountEl, {
       title: 'ACS-Style Practice',
       subtitle: 'Pick topics and choose instant feedback or a timed run.',
@@ -189,6 +166,15 @@ function renderCourse(course, requestedTab) {
       questions: CHEM106_QUESTIONS,
       secondsPerQuestion: 90,
     });
+    const notesMountEl = appEl.querySelector('#courseNotesMount');
+    mountNotesVault(notesMountEl, course);
+    if (requestedTab === 'notes') {
+      requestAnimationFrame(() => {
+        appEl.querySelector('#courseNotesSection')?.scrollIntoView({ behavior: 'instant' });
+      });
+    }
+  } else {
+    mountNotesVault(mountEl, course);
   }
 }
 

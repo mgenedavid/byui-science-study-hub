@@ -361,7 +361,7 @@ main {
 
 /* ---------- Course Page Shell ---------- */
 .course-hero {
-  padding: var(--sp-7) 0 0;
+  padding: var(--sp-7) 0 var(--sp-6);
   border-bottom: 1px solid var(--line);
 }
 
@@ -389,66 +389,21 @@ main {
   font-size: var(--text-base);
 }
 
-.course-tabs {
-  display: flex;
-  gap: var(--sp-5);
-  margin-top: var(--sp-6);
-  overflow-x: auto;
-  overflow-y: hidden;
-  scrollbar-width: none;
-}
-
-.course-tabs::-webkit-scrollbar {
-  display: none;
-}
-
-.course-tab {
-  position: relative;
-  background: transparent;
-  border: 0;
-  padding: 12px 2px;
-  font-size: var(--text-sm);
-  font-weight: 600;
-  color: var(--muted);
-  white-space: nowrap;
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  transition: color var(--t-fast) var(--ease);
-}
-
-.course-tab:hover {
-  color: var(--ink);
-}
-
-.course-tab.is-active {
-  color: var(--ink);
-}
-
-.course-tab.is-active::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 2px;
-  background: var(--course-accent);
-}
-
-.tab-count {
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  font-weight: 500;
-  color: var(--muted);
-}
-
-.course-tab.is-active .tab-count {
-  color: var(--course-accent);
-}
-
 .course-body {
   padding: var(--sp-7) 0 var(--sp-9);
   scroll-margin-top: 80px;
+}
+
+.course-section-divider {
+  margin-top: var(--sp-8);
+  padding-top: var(--sp-7);
+  border-top: 1px solid var(--line);
+  scroll-margin-top: 80px;
+}
+
+.course-section-heading {
+  font-size: var(--text-2xl);
+  margin-bottom: var(--sp-5);
 }
 
 /* ---------- Course Study Tips Box ---------- */
@@ -481,6 +436,14 @@ main {
 .course-tips-list strong {
   color: var(--ink);
   font-weight: 600;
+}
+
+.course-tips-sublist {
+  margin: 6px 0 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 4px;
+  list-style-type: circle;
 }
 
 /* ---------- Subtle Note Line ---------- */
