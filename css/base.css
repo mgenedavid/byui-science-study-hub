@@ -451,6 +451,38 @@ main {
   scroll-margin-top: 80px;
 }
 
+/* ---------- Course Study Tips Box ---------- */
+.course-tips {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  padding: 22px 24px;
+  margin-bottom: var(--sp-6);
+}
+
+.course-tips-title {
+  font-size: 1.14rem;
+  font-weight: 600;
+  color: var(--ink);
+  letter-spacing: -0.015em;
+  margin-bottom: 12px;
+}
+
+.course-tips-list {
+  margin: 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 10px;
+  font-size: var(--text-sm);
+  line-height: 1.6;
+  color: var(--ink-soft);
+}
+
+.course-tips-list strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
 /* ---------- Subtle Note Line ---------- */
 .callout {
   display: flex;

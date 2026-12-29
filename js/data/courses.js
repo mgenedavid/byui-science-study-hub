@@ -226,6 +226,31 @@ export const COURSES = [
       { id: 'notes', label: 'Notes' },
     ],
     categories: ['All'],
+    studyTips: {
+      title: 'Study Tips & How to Use These Notes',
+      items: [
+        {
+          lead: 'How the class is graded:',
+          text: 'There are no homework assignments in this class, so your grade comes entirely from exams and quizzes. Most questions are based on charts, phrases, and diagrams highlighted in green on the lecture slides.',
+        },
+        {
+          lead: 'Pay special attention to the green highlights.',
+          text: 'I\u2019ve made sure that everything highlighted in green on the lecture slides is also highlighted in green in these notes. However, I wouldn\u2019t recommend skipping the rest! The exams are generally manageable, but some questions can be surprisingly specific and come from small details in the slides or the optional textbook. I\u2019ve included those details in the notes as well, even if they\u2019re not highlighted in green.',
+        },
+        {
+          lead: 'Get comfortable with the chemical structures.',
+          text: 'Make sure you can recognize and draw the chemical structures of the macromolecules covered in class. This is especially important for Unit 5.',
+        },
+        {
+          lead: 'Don\u2019t forget about the written portion of the exams.',
+          text: 'At the end of each unit\u2019s PDF, I\u2019ve included summaries of the research papers you\u2019ll need to know for the written section. Hopefully, these will save you some time while preparing for your exams.',
+        },
+        {
+          lead: 'Practice with AI.',
+          text: 'I recommend uploading a unit PDF to an AI tool (like ChatGPT or Gemini) and asking it to generate practice questions based on the green highlights—it\u2019s a quick way to quiz yourself before exams.',
+        },
+      ],
+    },
     notes: [
       {
         id: 'c481-unit-1',

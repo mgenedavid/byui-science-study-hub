@@ -3,7 +3,7 @@
    One clean click per class. Short, direct copy everywhere.
    ========================================================================== */
 
-import { COURSES, COURSE_MAP } from './data/courses.js';
+import { COURSES, COURSE_MAP } from './data/courses.js?v=7';
 import { CHEM352_ANKI, CHEM352_UNITS, CHEM352_DECKS, CHEM352_CARDS } from './data/chem352-cards.js';
 import { CHEM106_TOPICS, CHEM106_QUESTIONS } from './data/chem106-quiz.js';
 import { mountNotesVault } from './components/notesVault.js';
@@ -138,7 +138,25 @@ function renderCourse(course, requestedTab) {
       </section>
 
       <section class="course-body">
-        <div class="container" id="courseTabMount"></div>
+        <div class="container">
+          ${
+            course.studyTips
+              ? `
+            <aside class="course-tips" aria-label="${course.studyTips.title}">
+              <h2 class="course-tips-title">${course.studyTips.title}</h2>
+              <ul class="course-tips-list">
+                ${course.studyTips.items
+                  .map(
+                    (item) => `<li><strong>${item.lead}</strong> ${item.text}</li>`
+                  )
+                  .join('')}
+              </ul>
+            </aside>
+          `
+              : ''
+          }
+          <div id="courseTabMount"></div>
+        </div>
       </section>
     </div>
   `;
